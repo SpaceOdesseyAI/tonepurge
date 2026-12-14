@@ -97,7 +97,7 @@ Shots 1 and 6 carry the premium positioning and the annual-or-lifetime choice; d
 
 ## 6. App icon brief
 
-1024×1024 px, PNG, no rounded corners, no transparency, no text. Light Apple-HIG look with the crimson primary color from the approved prototype: a bold speaker / sound-wave mark with a water droplet being ejected, readable at a glance as a speaker-cleaning tool and clearly distinct from neighbouring speaker-cleaner icons. Final icon file: `[TO FILL — Muse to produce, user to approve, before submission]`.
+1024×1024 px, PNG, no rounded corners, no transparency, no text. Light Apple-HIG look with the crimson primary color from the approved prototype: a bold speaker / sound-wave mark with a water droplet being ejected, readable at a glance as a speaker-cleaning tool and clearly distinct from neighbouring speaker-cleaner icons. Final icon file: `store/assets/icon-1024.png` (approved 2026-12-14, Stitch concept 02: phone bottom speaker grille ejecting a large droplet on crimson).
 
 ## 7. Subscriptions & IAP — create in App Store Connect (must match the copy exactly)
 
