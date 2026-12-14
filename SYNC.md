@@ -1,8 +1,12 @@
 # SYNC — TonePurge 协作状态
 
-更新：2026-12-14
+更新：2026-12-14 下午（项目暂停）
 
-## 已定
+## 状态：暂停
+- ASO 同事 2026-12-14 下午反馈：speaker cleaner 词下同类产品太多、太拥挤，ASO 打词不好做。用户决定先不在此方向耗时间，TonePurge 暂停开发，材料保留待命。
+- 下一步：请 ASO 同事按同一标准评估 antique identifier（点点 5463/30）、rock identifier（6188/49）、cat translator（6369/54）的前三可行性与成本，确认能打再立项开发，避免先做材料后发现打不动。
+
+## 已定（暂停前）
 - 方向 speaker cleaner，主词点点美区 6160/47；ASO 同事已确认可打（成本/维持细节待回传）。
 - 名称 TonePurge（App Store Connect 占名结果 + App ID 待 ASO 同事回传，占名前不建订阅 ID）。
 - 主分类 Music、副分类 Utilities（分类榜只按主分类计）。
