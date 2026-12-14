@@ -1,0 +1,8 @@
+.env
+*.key
+*.pem
+*.p12
+*.mobileprovision
+unpackage/
+node_modules/
+.DS_Store
