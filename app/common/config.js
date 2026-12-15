@@ -1,5 +1,5 @@
 // PLACEHOLDERS — replace after ASO colleague returns App ID / Bundle ID and creates IAPs.
-export const BUNDLE_ID = 'com.placeholder.tonepurge' // TODO: replace in manifest.json too
+export const BUNDLE_ID = 'com.yuchetech.tonepurge' // TODO: replace in manifest.json too
 export const PRODUCT_IDS = {
   weekly: 'tonepurge.pro.weekly',
   yearly: 'tonepurge.pro.yearly',

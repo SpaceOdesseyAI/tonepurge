@@ -9,7 +9,7 @@ Paste-ready store metadata for App Store Connect, structured like the final Note
 | Field | Value |
 |---|---|
 | App ID | `[TO FILL — from ASO colleague after reservation]` |
-| Bundle ID | `[TO FILL — generated when the app is created]` |
+| Bundle ID | `com.yuchetech.tonepurge` |
 | SKU | `tonepurge-ios-001` (suggested) |
 | Privacy Policy URL | `[TO FILL — deploy web-pages/privacy.html to a public URL]` |
 | Terms of Use URL | `[TO FILL — deploy web-pages/terms.html to a public URL]` |

@@ -13,7 +13,7 @@
     "modules": { "Payment": {} },
     "distribute": {
       "ios": {
-        "bundleIdentifier": "com.placeholder.tonepurge",
+        "bundleIdentifier": "com.yuchetech.tonepurge",
         "dSYMs": false,
         "idfa": false,
         "privacyDescription": {}
