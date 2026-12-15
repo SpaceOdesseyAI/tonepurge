@@ -55,7 +55,7 @@
 - ✅ **副标题高热词**：`Free Smart Cleaner for iPhone` 29/30，smart/free/iphone 为头部高热词，cleaner 与标题重复以组成 smart cleaner / free cleaner 短语（2026-12-15 用户指出原副标题 water eject/dust/sound test 热度低后更换，原词移入关键词栏）。
 - ✅ **关键词栏零重复、无空格、无竞品品牌且填满**：100/100（2026-12-15 更新）。
 - ⏳ **地区关键词**：目前仅 en-US；en-GB/en-CA/en-AU 是否补，待 ASO 同事按点点判断（NoteScope 是四套齐全，此项为当前缺口）。
-- ✅ **宣传文本带主词与转化点**：168/170，开头 Speaker cleaner + water eject，含模式、安全音量、年付或终身双选。
+- ✅ **宣传文本带主词与转化点**：167/170，开头 Speaker cleaner + water eject，含模式、安全音量、年付或终身双选。
 - ✅ **IAP 显示名带可搜词且不超 30 字符**：年 Speaker Cleaner Pro Yearly、周 Water Eject Dust Pro Weekly、终身 Speaker Cleaner Lifetime，订阅组 Speaker Cleaner Pro（2026-12-15 修正，原稿 37 字符超限填不进去）。
 - ✅ **无竞品品牌词**：标题/副标题/关键词/IAP 名均无 clear wave、sonicclear 等。
 - ✅ **描述前三行卖定位**：premium 定位 + 首次排水免费；无 #1/best、无保证修复硬件、有限制说明段。

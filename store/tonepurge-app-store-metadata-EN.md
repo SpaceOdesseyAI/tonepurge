@@ -22,7 +22,7 @@ Paste-ready store metadata for App Store Connect, structured like the final Note
 |---|---|---|
 | App Name | `TonePurge: Speaker Cleaner Hz` | 29 / 30 |
 | Subtitle | `Free Smart Cleaner for iPhone` | 30 / 30 |
-| Promotional Text | `Speaker cleaner with precision-tuned water eject, dust and deep-clean modes, stereo sound test and guided safety volume. Annual plan or one-time lifetime — your choice.` | 168 / 170 |
+| Promotional Text | `Free smart speaker cleaner for iPhone: remove water with precision waves, dust and deep-clean modes, stereo sound test. Annual plan or one-time lifetime — your choice.` | 167 / 170 |
 | Keywords (en-US) | `phone,waves,remove,water,eject,dust,sound,test,frequency,generator,volume,boost,fix,wet,stereo,sweep` | 100 / 100 |
 
 Keyword rules Apple enforces (follow them or the words are wasted):
@@ -166,7 +166,7 @@ Draft pages are in `web-pages/` (`privacy.html`, `terms.html`, `support.html`) �
 - [ ] Name carries the main term: `TonePurge: Speaker Cleaner Hz` (29/30) contains `speaker cleaner` + `hz`; brand token `tone` splits from TonePurge at title head.
 - [ ] Subtitle zero repeats: `Free Smart Cleaner for iPhone` (29/30; cleaner repeats the title word to form smart cleaner / free cleaner phrases, other words are head-product high-heat tokens.
 - [ ] Keyword field zero repeats, no spaces after commas, no competitor brands: 98/100 chars.
-- [ ] Promotional text carries conversion points (modes, safety, annual-or-lifetime choice): 168/170 chars.
+- [ ] Promotional text carries conversion points (modes, safety, annual-or-lifetime choice): 167/170 chars.
 - [ ] IAP display names carry searchable words (`water eject`, `dust clean`).
 - [ ] Description first lines sell positioning + free first session; no "#1/best", no hardware-repair guarantee, limitation paragraph present.
 - [ ] Annual-or-lifetime choice visible in description, screenshot 6 and paywall first screen.
