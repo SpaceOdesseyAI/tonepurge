@@ -31,3 +31,7 @@
 已修复：免费排水改为开始即消耗（防 59 秒停掉重开无限白嫖）；运行中禁止切模式/重复启动（防计时与历史错位、双计时器）；音频 onError 处理 + play 后重设音量；wav 循环端点 20ms 渐变去爆音；购买校验 productid；Pro 权益带本地到期（周 7 天/年 365 天/终身无限），恢复购买按 transactionDate+周期算到期，过期订阅不再永久解锁；付费墙删掉未实现的"到期提醒"宣称；购买防连点；plus 未定义时链接兜底。JS/Vue 脚本 node --check 与 JSON 校验全过。
 待猫哥真机：扬声器路由/静音开关/循环听感；appleiap API 表面（requestProduct/requestPayment/finishTransaction/restoreCompletedTransactions 及 transactionDate 字段名）与 HBuilderX 版本核对；tabBar 无图标显示；图标各尺寸生成。占位项未改（Bundle ID/appid/产品 ID/URL）。
 剩余风险：无后端收据校验，本地权益可被改机/重装影响，订阅续费靠恢复购买刷新到期；v1 可接受，量起来后考虑服务端校验。
+
+## 2026-12-15 晚间状态
+- 用户本人已建 Bundle ID com.yuchetech.tonepurge 与 App（Apple ID 6847550234），名称已改 TonePurge: Speaker Cleaner Hz、副标题 Free Smart Cleaner for iPhone、类别 Music 主 Utilities 副。
+- 明天：ASO 同事继续填元数据、建三档内购回传产品 ID、部署隐私/条款/支持 URL；猫哥真机测音频 A 组。用户先休息。
