@@ -1,3 +1,5 @@
+> ⚠️ 已被取代（2026-12-15）：本文含 SonicClear 旧名/暂停状态等过期信息，仅作历史记录。现行依据：`docs/tonepurge-prd.md` + `store/tonepurge-app-store-metadata-EN.md` + `app/` 代码。
+
 # TonePurge 商店文案与宣传图（2026-12-12 起草，2026-12-14 按 ASO 标准定名 TonePurge，占名成功后生效）
 
 用户定调：不打价格战，现定价不变（年$19.99主力/周$4.99锚点/终身$34.99）；描述与宣传图体现“一分钱一分货，便宜无好货”。

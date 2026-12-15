@@ -1,3 +1,5 @@
+> ⚠️ 已被取代（2026-12-15）：本文含 SonicClear 旧名/暂停状态等过期信息，仅作历史记录。现行依据：`docs/tonepurge-prd.md` + `store/tonepurge-app-store-metadata-EN.md` + `app/` 代码。
+
 # Speaker Cleaner 周一开跑清单（2026-12-14，修正版）
 
 用户 2026-12-12 拍板：融合版（Stitch 视觉 + 强付费墙）本周开发上架。

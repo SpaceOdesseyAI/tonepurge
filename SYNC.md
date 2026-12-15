@@ -1,6 +1,6 @@
 # SYNC — TonePurge 协作状态
 
-更新：2026-12-15（项目重启，先行于 MeowWoof）
+更新：2026-12-15（重启先行；uni-app 工程已写，待 ASO 回传占位替换）
 
 ## 状态：重启，先行开发（2026-12-15 用户决定，两个方向都做，TonePurge 第一、MeowWoof 第二）
 - 2026-12-14 下午因 ASO 同事反馈 speaker cleaner 拥挤、打词不好做而暂停；2026-12-15 ASO 同事判断宠物翻译方向不如 TonePurge：美区娱乐畅销榜前 100 无任何猫狗翻译产品，赚钱未被证明；而扬声器清洁头部在美区音乐畅销榜在榜（2026-12-15 查 Water Eject 第 47、Speaker Cleaner: Eject Water 第 74），赚钱已被证明。TonePurge 本地音频、无后端、无 AI 成本，执行更快，故重启先行。
@@ -21,7 +21,7 @@
 ## 待办（按负责方）
 - ASO 同事：占名结果/App ID/Bundle ID、标题关键词点点复核、三档 IAP 创建、三页部署 URL、提审打词。
 - 猫哥：打包排期、TestFlight、IAP 沙盒、真机音频验证、真机截图。
-- Muse：uni-app 工程、真机截图套版、数据表。
+- Muse：uni-app 工程已交付（`app/`，占位 Bundle ID/产品 ID/URL 待替换）；后续真机截图套版、数据表。PRD 已建 `docs/tonepurge-prd.md` 为现行依据；旧 checklist/store-copy-draft 已标注被取代；原型 artifact 仍是 SonicClear 旧名+演示社会证明，仅作视觉参考，以 PRD 和代码为准。
 - 用户：真机体验、发布时间拍板。
 
 ## 验证标准

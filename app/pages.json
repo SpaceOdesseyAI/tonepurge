@@ -1,0 +1,28 @@
+{
+  "pages": [
+    { "path": "pages/clean/clean", "style": { "navigationBarTitleText": "TonePurge" } },
+    { "path": "pages/test/test", "style": { "navigationBarTitleText": "Stereo Test" } },
+    { "path": "pages/history/history", "style": { "navigationBarTitleText": "History" } },
+    { "path": "pages/settings/settings", "style": { "navigationBarTitleText": "Settings" } },
+    { "path": "pages/paywall/paywall", "style": { "navigationStyle": "custom" } },
+    { "path": "pages/onboarding/onboarding", "style": { "navigationStyle": "custom" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "TonePurge",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F6F6F8"
+  },
+  "tabBar": {
+    "color": "#8A8A93",
+    "selectedColor": "#C8102E",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/clean/clean", "text": "Clean" },
+      { "pagePath": "pages/test/test", "text": "Test" },
+      { "pagePath": "pages/history/history", "text": "History" },
+      { "pagePath": "pages/settings/settings", "text": "Settings" }
+    ]
+  }
+}
