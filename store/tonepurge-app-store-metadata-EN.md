@@ -42,7 +42,7 @@ Keyword rules Apple enforces (follow them or the words are wasted):
 | App price | Free (with in-app purchases) |
 | Availability | All territories unless the ASO colleague advises otherwise |
 
-## 3. Description (paste as-is, 1993 characters / 4,000 max)
+## 3. Description (paste as-is, 2193 characters / 4,000 max)
 
 > You get what you pay for.
 > 
@@ -58,7 +58,8 @@ Keyword rules Apple enforces (follow them or the words are wasted):
 > • Stereo Test — sound test to check the left and right speaker channels separately after cleaning
 > 
 > WHY TONEPURGE
-> • Precision-tuned frequencies, not random noise
+> • Precision-tuned sound waves for every job, not one random noise for everything
+> • A smart phone cleaner built only for the iPhone speaker — water, dust and lint, nothing else
 > • Step-by-step guidance with timers and haptic feedback
 > • Safe-by-design volume ramp-up and clear stop controls — stop anytime
 > • Cleaning history, so you can track every session
