@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>TonePurge · Speaker Cleaner 产品原型</title>
+<style>
+  /* TonePurge design system (Stitch): light Apple HIG, deep crimson primary */
+  :root{
+    --page:#eceef1; --page-ink:#1d1d1f; --page-sub:#5f6368; --panel:#ffffff; --panel-line:#dde1e6;
+    --accent:#c8102e; --accent-bright:#e01e37; --accent-deep:#8f0a22;
+    --accent-tint:rgba(200,16,46,.07);
+    --good:#1a9e54; --warn-bg:#fff4e0; --warn-ink:#7a4b00;
+    --phone-bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73; --line:#e5e5ea;
+    --fill:#e9e9ee; --tab-bg:rgba(249,249,251,.92); --shadow:0 30px 70px rgba(35,20,25,.28),0 4px 18px rgba(35,20,25,.16);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif;
+    background:var(--page); color:var(--page-ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;min-height:2.25rem}
+  .stage{
+    max-width:1180px;margin:0 auto;padding:28px 24px 40px;
+    display:grid;grid-template-columns:400px 1fr;gap:44px;align-items:start;
+  }
+
+  /* ---------- phone frame ---------- */
+  .phone{
+    width:400px;max-width:100%;height:min(860px,calc(100dvh - 56px));min-height:640px;
+    margin:0 auto;background:var(--phone-bg);border-radius:52px;box-shadow:var(--shadow);
+    border:10px solid #101216;position:relative;overflow:hidden;display:flex;flex-direction:column;
+    color:var(--ink);
+  }
+  .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:112px;height:28px;background:#101216;border-radius:20px;z-index:30}
+  .statusbar{
+    flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+    padding:14px 30px 2px;font-size:14px;font-weight:600;letter-spacing:.01em;
+  }
+  .status-icons{display:flex;gap:6px;align-items:center}
+  .screen{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:8px 18px 22px;scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+  .screen[hidden]{display:none}
+
+  .app-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:8px 2px 14px}
+  .app-head h1{font-size:30px;line-height:1.12;margin:0;font-weight:750;letter-spacing:-.02em}
+  .app-head p{margin:4px 0 0;color:var(--sub);font-size:14px}
+  .pro-pill{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:999px;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep));color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em;
+    box-shadow:0 4px 12px rgba(200,16,46,.35);
+  }
+  .pro-pill svg{width:14px;height:14px}
+
+  .safety{
+    display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);color:var(--warn-ink);
+    border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.45;margin-bottom:16px;
+  }
+  .safety svg{flex:0 0 auto;width:18px;height:18px;margin-top:1px}
+  .safety b{font-weight:700}
+
+
+  .clean-card{background:var(--card);border-radius:26px;padding:24px 18px 20px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  .ring-wrap{position:relative;width:232px;height:232px;margin:2px auto 6px}
+  .ring-wrap svg.ring{width:232px;height:232px;transform:rotate(-90deg)}
+  .ring-track{fill:none;stroke:var(--fill);stroke-width:10}
+  .ring-prog{fill:none;stroke:url(#ringGrad);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+  .big-btn{
+    position:absolute;inset:26px;border-radius:50%;color:#fff;
+    background:linear-gradient(150deg,#e01e37 0%,#c8102e 45%,#8f0a22 110%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    box-shadow:0 14px 30px rgba(200,16,46,.38),inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .15s ease;
+  }
+  .big-btn:active{transform:scale(.97)}
+  .big-btn svg{width:44px;height:44px}
+  .big-btn .big-label{font-size:19px;font-weight:750;letter-spacing:-.01em}
+  .big-btn .big-sub{font-size:13px;opacity:.85;font-variant-numeric:tabular-nums}
+  .pulse{position:absolute;inset:26px;border-radius:50%;border:2px solid rgba(200,16,46,.45);opacity:0;pointer-events:none}
+  .running .pulse{animation:pulse 1.6s ease-out infinite}
+  .running .pulse.p2{animation-delay:.8s}
+  @keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.32);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.running .pulse{animation:none}.big-btn{transition:none}}
+  .status-line{min-height:22px;font-size:14.5px;font-weight:600;margin:4px 0 2px}
+  .status-sub{color:var(--sub);font-size:13px;min-height:18px;margin:0 0 14px;font-variant-numeric:tabular-nums}
+
+  .chips{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+  .chips button{
+    padding:8px 16px;border-radius:999px;background:var(--fill);font-size:13.5px;font-weight:600;color:var(--sub);min-height:38px;
+  }
+  .chips button.active{background:var(--accent);color:#fff}
+
+  .slider-row{display:flex;align-items:center;gap:12px;text-align:left}
+  .slider-row .lab{font-size:13px;font-weight:600;color:var(--sub);width:74px;flex:0 0 auto}
+  .slider-row .val{font-size:13px;font-weight:700;width:44px;text-align:right;font-variant-numeric:tabular-nums}
+  input[type=range]{flex:1;accent-color:var(--accent);height:36px;margin:0;min-width:0}
+  .vol-note{font-size:12px;color:var(--sub);text-align:left;margin:2px 0 0 86px;line-height:1.4}
+  .vol-note.hot{color:#d97706;font-weight:600}
+
+  .card{background:var(--card);border-radius:20px;padding:16px;margin-top:16px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  .card h2{font-size:16px;margin:0 0 10px;font-weight:700}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+  .steps li{display:flex;gap:11px;font-size:14px;line-height:1.45;align-items:flex-start}
+  .steps .n{
+    flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:rgba(200,16,46,.13);color:var(--accent);
+    font-size:12.5px;font-weight:750;display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  .fineprint{font-size:12px;color:var(--sub);line-height:1.55;margin:14px 4px 0}
+
+
+  /* mode cards (Stitch home) */
+  .hero{text-align:center;padding:6px 0 2px}
+  .controls-card{background:var(--card);border-radius:20px;padding:16px 18px 14px;box-shadow:0 1px 4px rgba(0,0,0,.05);margin-top:6px}
+  .controls-card .chips{margin-bottom:12px}
+  .mode-list{display:grid;gap:11px;margin-top:16px}
+  .mode-card{
+    display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--card);
+    border:2px solid transparent;border-radius:20px;padding:15px 16px;min-height:74px;
+    box-shadow:0 1px 4px rgba(0,0,0,.05);
+  }
+  .mode-card .m-ico{flex:0 0 auto;width:46px;height:46px;border-radius:15px;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(150deg,var(--accent-bright),var(--accent-deep))}
+  .mode-card .m-ico svg{width:24px;height:24px}
+  .mode-card .m-main{flex:1;min-width:0}
+  .mode-card .m-t{display:block;font-weight:720;font-size:16px}
+  .mode-card .m-d{display:block;color:var(--sub);font-size:13px;margin-top:2px;line-height:1.4;font-variant-numeric:tabular-nums}
+  .mode-card .m-state{flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:var(--sub)}
+  .mode-card .m-state svg{width:15px;height:15px}
+  .mode-card .m-check{display:none;background:var(--accent);color:#fff}
+  .mode-card.selected{border-color:var(--accent);background:var(--accent-tint)}
+  .mode-card.selected .m-check{display:flex}
+  .mode-card.selected .m-lock{display:none}
+  .phone-label{font-size:17px;font-weight:750;margin:22px 2px 10px;letter-spacing:-.01em}
+  .phone-label:first-of-type{margin-top:4px}
+
+  /* history stats */
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:2px}
+  .stat-card{background:var(--card);border-radius:18px;padding:15px 8px 13px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  .stat-card .s-num{font-size:24px;font-weight:780;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
+  .stat-card .s-lab{font-size:11.5px;color:var(--sub);font-weight:650;margin-top:3px;line-height:1.35}
+
+  /* iOS switches (Settings preferences) */
+  .switch{flex:0 0 auto;width:51px;height:31px;border-radius:999px;background:#e9e9ea;position:relative;
+    transition:background .2s ease;padding:0;min-height:31px}
+  .switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;
+    background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22);transition:transform .2s ease}
+  .switch[aria-checked="true"]{background:var(--accent)}
+  .switch[aria-checked="true"]::after{transform:translateX(20px)}
+  @media (prefers-reduced-motion:reduce){.switch,.switch::after{transition:none}}
+
+  /* tone screen */
+  .freq-display{text-align:center;padding:10px 0 2px}
+  .freq-num{font-size:52px;font-weight:760;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+  .freq-num small{font-size:20px;color:var(--sub);font-weight:600}
+  .freq-band{color:var(--sub);font-size:13.5px;margin-top:2px}
+  #wave{width:100%;height:96px;display:block;margin:12px 0 4px}
+  .preset-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .preset-grid button{background:var(--fill);border-radius:14px;padding:11px 2px;font-weight:650;font-size:13.5px;min-height:46px;font-variant-numeric:tabular-nums}
+  .preset-grid button.active{background:var(--accent);color:#fff}
+  .primary-btn{
+    width:100%;padding:15px;border-radius:16px;background:var(--accent);color:#fff;
+    font-size:16.5px;font-weight:700;margin-top:16px;min-height:54px;
+  }
+  .primary-btn.playing{background:#1d1d1f}
+  .ghost-btn{
+    width:100%;padding:14px;border-radius:16px;background:var(--fill);color:var(--accent);
+    font-size:15.5px;font-weight:650;margin-top:10px;min-height:52px;
+  }
+  .ghost-btn:disabled{opacity:.45;cursor:default}
+
+  /* test screen */
+  .channel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+  .channel-btn{
+    background:var(--card);border-radius:20px;padding:20px 10px 16px;text-align:center;
+    box-shadow:0 1px 4px rgba(0,0,0,.05);border:2px solid transparent;min-height:132px;
+  }
+  .channel-btn svg{width:38px;height:38px;color:var(--accent)}
+  .channel-btn .t{display:block;font-size:16px;font-weight:700;margin-top:8px}
+  .channel-btn .d{display:block;font-size:12.5px;color:var(--sub);margin-top:3px}
+  .channel-btn.active{border-color:var(--accent)}
+  .channel-btn.active svg{color:var(--accent-deep)}
+  .wide-test{grid-column:1/-1;min-height:0;padding:16px}
+  .test-note{font-size:13.5px;color:var(--sub);line-height:1.55;margin:14px 4px 0}
+
+  /* history */
+  .hist-head{display:flex;justify-content:space-between;align-items:center}
+  .hist-head button{color:var(--accent);font-size:14px;font-weight:600;padding:8px 4px}
+  .hist-list{list-style:none;margin:6px 0 0;padding:0}
+  .hist-list li{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}
+  .hist-list li:last-child{border-bottom:0}
+  .hist-ico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:rgba(143,10,34,.14);color:#a30d26;display:flex;align-items:center;justify-content:center}
+  .hist-ico svg{width:20px;height:20px}
+  .hist-main{flex:1;min-width:0}
+  .hist-main .t{font-weight:650;font-size:15px}
+  .hist-main .d{color:var(--sub);font-size:12.5px;margin-top:1px}
+  .hist-badge{font-size:11.5px;font-weight:700;color:var(--good);background:rgba(26,158,84,.12);padding:4px 9px;border-radius:999px}
+  .hist-empty{text-align:center;color:var(--sub);font-size:14px;padding:34px 12px;line-height:1.6}
+
+  /* tab bar */
+  .tabbar{
+    flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);
+    background:var(--tab-bg);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    padding:8px 8px calc(10px + max(env(safe-area-inset-bottom,0px),0px));
+  }
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--sub);padding:5px 0 2px;border-radius:12px;min-height:52px}
+  .tabbar button svg{width:24px;height:24px}
+  .tabbar button.active{color:var(--accent)}
+
+  /* paywall */
+  .sheet{
+    position:absolute;inset:0;z-index:40;background:var(--phone-bg);color:var(--ink);
+    transform:translateY(103%);transition:transform .38s cubic-bezier(.32,.72,.24,1);
+    display:flex;flex-direction:column;visibility:hidden;
+  }
+  .sheet.open{transform:translateY(0);visibility:visible}
+  @media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+  .sheet-scroll{overflow-y:auto;padding:46px 22px 26px;scrollbar-width:none}
+  .sheet-scroll::-webkit-scrollbar{display:none}
+  .sheet-close{
+    position:absolute;top:52px;right:18px;width:34px;height:34px;border-radius:50%;
+    background:var(--fill);color:var(--sub);display:flex;align-items:center;justify-content:center;z-index:2;min-height:34px;
+  }
+  .sheet-close svg{width:15px;height:15px}
+  .pay-hero{text-align:center;margin-bottom:14px}
+  .pay-ico{width:72px;height:72px;margin:0 auto 12px}
+  .pay-hero h2{font-size:25px;margin:0 0 6px;font-weight:760;letter-spacing:-.02em}
+  .pay-hero p{margin:0;color:var(--sub);font-size:14.5px;line-height:1.5}
+  .benefits{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px}
+  .benefits li{display:flex;gap:11px;font-size:15px;align-items:flex-start;line-height:1.4}
+  .benefits svg{flex:0 0 auto;width:21px;height:21px;color:var(--good);margin-top:1px}
+  .plans{display:grid;gap:11px}
+  .plan{
+    position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;
+    padding:15px 16px;display:flex;align-items:center;gap:12px;width:100%;min-height:70px;
+  }
+  .plan.selected{border-color:var(--accent);background:rgba(200,16,46,.05)}
+  .radio{flex:0 0 auto;width:23px;height:23px;border-radius:50%;border:2px solid var(--line);position:relative}
+  .plan.selected .radio{border-color:var(--accent)}
+  .plan.selected .radio::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent)}
+  .plan .p-main{flex:1;min-width:0}
+  .plan .p-name{font-weight:720;font-size:16px}
+  .plan .p-sub{color:var(--sub);font-size:12.5px;margin-top:2px;line-height:1.4}
+  .plan .p-price{font-weight:750;font-size:17px;font-variant-numeric:tabular-nums;text-align:right}
+  .plan .p-per{color:var(--sub);font-size:12px;text-align:right;margin-top:1px}
+  .plan-tag{
+    position:absolute;top:-10px;right:14px;background:var(--accent);color:#fff;font-size:11px;font-weight:750;
+    padding:3px 10px;border-radius:999px;letter-spacing:.03em;
+  }
+  .plan-tag.life{background:linear-gradient(135deg,#f6b73c,#f08a1d)}
+  .trial-line{text-align:center;font-size:13.5px;color:var(--sub);margin:16px 6px 0;line-height:1.55}
+  .trial-line b{color:var(--ink)}
+  .pay-links{display:flex;justify-content:center;gap:22px;margin-top:16px;flex-wrap:wrap}
+  .pay-links button{color:var(--sub);font-size:13px;font-weight:600;padding:10px 4px}
+  .pay-fine{font-size:11.5px;color:var(--sub);line-height:1.6;margin:12px 2px 0;text-align:center}
+  .sheet-scroll{flex:1 1 auto}
+  .pay-footer{
+    flex:0 0 auto;padding:12px 22px calc(14px + max(env(safe-area-inset-bottom,0px),0px));
+    background:var(--tab-bg);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  }
+  .pay-footer .primary-btn{margin-top:0;padding:17px;font-size:17.5px;border-radius:17px;
+    box-shadow:0 10px 24px rgba(200,16,46,.35)}
+  .pay-footer .cta-sub{text-align:center;font-size:12.5px;color:var(--sub);margin:9px 4px 0;line-height:1.45}
+  .pay-footer .cta-sub b{color:var(--ink)}
+  .app-icon{display:block;flex:0 0 auto;filter:drop-shadow(0 8px 18px rgba(200,16,46,.32))}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand .app-icon{width:48px;height:48px}
+  .pay-ico .app-icon{width:72px;height:72px}
+  .ob-icon .app-icon{width:152px;height:152px}
+  .notes-brand{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .notes-brand .app-icon{width:76px;height:76px}
+  .notes-brand .nb-name{font-size:24px;font-weight:780;letter-spacing:-.02em;line-height:1.15}
+  .notes-brand .nb-sub{color:var(--page-sub);font-size:14.5px;margin-top:3px}
+  .plan.featured{border-width:2.5px;padding:19px 16px;box-shadow:0 10px 26px rgba(200,16,46,.16)}
+  .plan.featured .p-name{font-size:17.5px}
+  .plan.featured .p-price{font-size:21px}
+  .plan .save-badge{display:inline-block;background:rgba(26,158,84,.14);color:var(--good);
+    font-size:11.5px;font-weight:780;padding:2px 8px;border-radius:999px;margin-left:7px;vertical-align:2px}
+  .plan-tag.big{font-size:12px;padding:4px 13px;top:-12px}
+  .timeline{display:flex;margin:20px 4px 4px;position:relative}
+  .timeline::before{content:"";position:absolute;left:16%;right:16%;top:9px;height:2px;background:var(--line)}
+  .tl-step{flex:1;text-align:center;position:relative;padding:0 4px}
+  .tl-dot{width:20px;height:20px;border-radius:50%;background:var(--card);border:2.5px solid var(--accent);
+    margin:0 auto 8px;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+    color:var(--accent);font-size:11px;font-weight:800}
+  .tl-step.first .tl-dot{background:var(--accent);color:#fff}
+  .tl-when{font-size:12px;font-weight:780}
+  .tl-what{font-size:11.5px;color:var(--sub);line-height:1.4;margin-top:2px}
+  .compare{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;
+    box-shadow:0 1px 4px rgba(0,0,0,.05);font-size:13.5px;margin-top:8px}
+  .compare th,.compare td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  .compare tr:last-child td{border-bottom:0}
+  .compare th{font-size:12.5px;color:var(--sub);font-weight:700}
+  .compare th.pro-col,.compare td.pro-col{color:var(--accent);font-weight:750;text-align:center;width:64px}
+  .compare td.free-col{text-align:center;color:var(--sub);width:64px}
+  .compare td:first-child{font-weight:600}
+  .pay-section-label{font-size:15px;font-weight:750;margin:24px 2px 4px}
+  .result-prompt{
+    margin-top:16px;border-radius:20px;padding:18px;color:#fff;
+    background:linear-gradient(140deg,#e01e37,#8f0a22);box-shadow:0 12px 26px rgba(200,16,46,.3);
+  }
+  .result-prompt[hidden]{display:none}
+  .result-prompt h2{margin:0 0 5px;font-size:17.5px}
+  .result-prompt p{margin:0;font-size:13.5px;line-height:1.55;opacity:.94}
+  .result-prompt button{margin-top:13px;background:#fff;color:#c8102e;font-weight:750;font-size:15px;
+    padding:11px 18px;border-radius:999px;min-height:44px}
+  .lockable{position:relative}
+  .lockable .blurred{filter:blur(5px);opacity:.55;pointer-events:none;user-select:none}
+  .lock-overlay{
+    position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:7px;text-align:center;padding:16px;width:100%;border-radius:20px;
+  }
+  .lock-overlay .lo-ico{width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(200,16,46,.4)}
+  .lock-overlay .lo-ico svg{width:21px;height:21px}
+  .lock-overlay .lo-t{font-weight:750;font-size:15.5px;color:var(--ink)}
+  .lock-overlay .lo-d{font-size:12.5px;color:var(--sub);line-height:1.45;max-width:240px}
+  .lock-overlay .lo-cta{background:var(--accent);color:#fff;font-weight:700;font-size:13.5px;
+    padding:8px 16px;border-radius:999px;margin-top:3px}
+  .retention{
+    position:absolute;inset:0;z-index:48;background:rgba(10,14,20,.45);
+    display:flex;align-items:flex-end;opacity:0;visibility:hidden;transition:opacity .28s ease;
+  }
+  .retention.open{opacity:1;visibility:visible}
+  @media (prefers-reduced-motion:reduce){.retention{transition:none}}
+  .retention-card{
+    width:100%;background:var(--phone-bg);color:var(--ink);border-radius:28px 28px 0 0;
+    padding:14px 24px calc(24px + max(env(safe-area-inset-bottom,0px),0px));text-align:center;
+  }
+  .retention-card .grab{width:40px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 18px}
+  .retention-card .gift{width:62px;height:62px;margin:0 auto 12px;border-radius:20px;color:#fff;
+    background:linear-gradient(135deg,#f6b73c,#f08a1d);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px rgba(240,138,29,.4)}
+  .retention-card .gift svg{width:30px;height:30px}
+  .retention-card h2{margin:0 0 7px;font-size:23px;font-weight:760;letter-spacing:-.02em}
+  .retention-card p{margin:0;color:var(--sub);font-size:14.5px;line-height:1.55}
+  .retention-card p b{color:var(--ink)}
+  .retention-decline{width:100%;padding:13px;color:var(--sub);font-weight:650;font-size:15px;margin-top:6px;min-height:48px}
+  .problem-list{display:grid;gap:11px;width:100%;margin-top:6px;text-align:left}
+  .problem-card{
+    display:flex;align-items:center;gap:13px;width:100%;background:var(--card);border:2px solid var(--line);
+    border-radius:18px;padding:16px;text-align:left;min-height:72px;
+  }
+  .problem-card .pc-ico{flex:0 0 auto;width:44px;height:44px;border-radius:14px;color:#fff;
+    display:flex;align-items:center;justify-content:center}
+  .problem-card .pc-ico svg{width:23px;height:23px}
+  .problem-card .pc-main{flex:1;min-width:0}
+  .problem-card .pc-t{display:block;font-weight:720;font-size:16px}
+  .problem-card .pc-d{display:block;color:var(--sub);font-size:13px;margin-top:2px;line-height:1.4}
+  .problem-card .pc-check{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);
+    display:flex;align-items:center;justify-content:center;color:#fff}
+  .problem-card .pc-check svg{width:13px;height:13px;opacity:0}
+  .problem-card.selected{border-color:var(--accent);background:rgba(200,16,46,.05)}
+  .problem-card.selected .pc-check{background:var(--accent);border-color:var(--accent)}
+  .problem-card.selected .pc-check svg{opacity:1}
+
+  .free-badge{
+    display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 14px;width:fit-content;
+    background:rgba(26,158,84,.13);color:var(--good);font-size:12.5px;font-weight:700;
+    padding:6px 13px;border-radius:999px;
+  }
+  .free-badge.used{background:rgba(240,170,40,.18);color:#b26a00}
+  .lock-note{
+    display:flex;gap:8px;align-items:center;background:var(--fill);color:var(--sub);
+    border-radius:13px;padding:10px 13px;font-size:13px;font-weight:600;margin-top:12px;line-height:1.4;
+  }
+  .lock-note svg{flex:0 0 auto;width:15px;height:15px}
+
+  /* settings grouped list */
+  .group-label{font-size:12.5px;font-weight:650;color:var(--sub);text-transform:uppercase;letter-spacing:.05em;margin:20px 4px 8px}
+  .group{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  .row{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;min-height:54px;
+    border-bottom:1px solid var(--line);font-size:15.5px;
+  }
+  .row:last-child{border-bottom:0}
+  .row .r-ico{flex:0 0 auto;width:30px;height:30px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center}
+  .row .r-ico svg{width:18px;height:18px}
+  .row .r-main{flex:1;min-width:0}
+  .row .r-sub{display:block;color:var(--sub);font-size:12.5px;margin-top:1px}
+  .row .r-val{color:var(--sub);font-size:14.5px}
+  .row .chev{color:var(--sub);opacity:.55;flex:0 0 auto}
+  .pro-card{
+    background:linear-gradient(140deg,#e01e37,#8f0a22);color:#fff;border-radius:20px;padding:18px;
+    box-shadow:0 12px 26px rgba(200,16,46,.3);
+  }
+  .pro-card h2{margin:0 0 4px;font-size:19px}
+  .pro-card p{margin:0;font-size:13.5px;opacity:.92;line-height:1.5}
+  .pro-card button{
+    margin-top:14px;background:#fff;color:#c8102e;font-weight:750;font-size:15px;
+    padding:11px 20px;border-radius:999px;min-height:44px;
+  }
+
+  /* onboarding */
+  .onboard{
+    position:absolute;inset:0;z-index:60;background:var(--phone-bg);color:var(--ink);
+    display:flex;flex-direction:column;padding:64px 26px 30px;
+    transition:opacity .35s ease,transform .35s ease;
+  }
+  .onboard.gone{opacity:0;transform:translateY(14px);pointer-events:none;visibility:hidden}
+  @media (prefers-reduced-motion:reduce){.onboard{transition:none}}
+  .ob-skip{position:absolute;top:54px;right:20px;color:var(--sub);font-weight:650;font-size:15px;padding:10px 6px}
+  .ob-page{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .ob-page[hidden]{display:none}
+  .ob-art{
+    width:168px;height:168px;border-radius:50%;margin-bottom:34px;color:#fff;position:relative;
+    background:linear-gradient(150deg,#e01e37,#8f0a22);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 20px 42px rgba(200,16,46,.35),0 0 0 18px rgba(200,16,46,.08),0 0 0 38px rgba(143,10,34,.06);
+  }
+  .ob-art svg{width:76px;height:76px}
+  .ob-page h2{font-size:29px;line-height:1.2;margin:0 0 12px;font-weight:760;letter-spacing:-.02em}
+  .ob-page p{margin:0;color:var(--sub);font-size:16px;line-height:1.6;max-width:300px}
+  .ob-dots{display:flex;gap:7px;justify-content:center;margin:26px 0 18px}
+  .ob-dots span{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .25s}
+  .ob-dots span.on{width:24px;border-radius:99px;background:var(--accent)}
+  .ob-cta{width:100%;padding:16px;border-radius:16px;background:var(--accent);color:#fff;font-size:17px;font-weight:720;min-height:56px}
+  .ob-fine{text-align:center;color:var(--sub);font-size:12.5px;margin:14px 8px 0;line-height:1.55}
+
+  .toast{
+    position:absolute;left:50%;bottom:104px;transform:translate(-50%,16px);z-index:50;
+    background:rgba(28,28,30,.94);color:#fff;font-size:13.5px;font-weight:600;line-height:1.4;
+    padding:11px 18px;border-radius:18px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+    max-width:86%;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- side notes ---------- */
+  .notes{padding-top:6px;min-width:0}
+  .notes .kicker{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 8px}
+  .notes h2{font-size:30px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+  .notes .lede{color:var(--page-sub);font-size:15.5px;line-height:1.7;margin:0 0 22px}
+  .note-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .note-card{background:var(--panel);border:1px solid var(--panel-line);border-radius:18px;padding:18px 20px}
+  .note-card.wide{grid-column:1/-1}
+  .note-card h3{font-size:15.5px;margin:0 0 10px}
+  .note-card ul{margin:0;padding-left:18px;display:grid;gap:7px}
+  .note-card li,.note-card p{font-size:14px;line-height:1.65;color:var(--page-sub)}
+  .note-card p{margin:0}
+  .note-card b{color:var(--page-ink)}
+  .kw{display:inline-block;background:rgba(200,16,46,.1);color:var(--accent);font-weight:700;
+    padding:2px 10px;border-radius:999px;font-size:13px;margin:0 4px 4px 0}
+  .try-hint{
+    margin-top:14px;border:1px dashed var(--panel-line);border-radius:18px;padding:15px 20px;
+    font-size:14px;line-height:1.7;color:var(--page-sub);
+  }
+  .try-hint b{color:var(--page-ink)}
+
+  @media (max-width:900px){
+    .stage{grid-template-columns:1fr;gap:30px;padding:14px 12px 36px}
+    .phone{width:100%;max-width:430px;height:min(880px,calc(100dvh - 28px));border-radius:44px;border-width:7px}
+    .note-grid{grid-template-columns:1fr}
+    .notes h2{font-size:25px}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- ================= PHONE ================= -->
+  <div class="phone" id="phone">
+    <div class="notch" aria-hidden="true"></div>
+    <div class="statusbar" aria-hidden="true">
+      <span>9:41</span>
+      <span class="status-icons">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 12" fill="currentColor"><path d="M8 9.6 5.2 6.9a4.4 4.4 0 0 1 5.6 0L8 9.6ZM2.6 4.2a8.6 8.6 0 0 1 10.8 0l-1.7 1.7a6.2 6.2 0 0 0-7.4 0L2.6 4.2Z"/><circle cx="8" cy="11" r="1.1"/></svg>
+        <svg width="25" height="12" viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M24.5 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".4"/></svg>
+      </span>
+    </div>
+
+    <!-- ===== Clean ===== -->
+    <main class="screen" id="screen-clean">
+      <div class="app-head">
+        <div class="brand">
+          <svg class="app-icon" viewBox="0 0 96 96" role="img" aria-label="TonePurge app icon: speaker grille ejecting a water droplet">
+              <defs><linearGradient id="tpIconClean" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e01e37"/><stop offset="1" stop-color="#8f0a22"/></linearGradient></defs>
+              <rect width="96" height="96" rx="22" fill="url(#tpIconClean)"/>
+              <rect x="27" y="9" width="42" height="58" rx="11" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="4"/>
+              <g fill="#fff"><circle cx="36" cy="58" r="2.6"/><circle cx="43" cy="58" r="2.6"/><circle cx="50" cy="58" r="2.6"/><circle cx="57" cy="58" r="2.6"/><circle cx="64" cy="58" r="2.6"/></g>
+              <path d="M50 62c4.6 6 9.2 11.6 9.2 16.6a9.2 9.2 0 1 1-18.4 0C40.8 73.6 45.4 68 50 62Z" fill="#fff"/>
+              <path d="M45.8 78.6a4.4 4.4 0 0 0 3.2 5" fill="none" stroke="#c8102e" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          <div>
+            <h1>TonePurge</h1>
+            <p>Free Smart Cleaner for iPhone</p>
+          </div>
+        </div>
+        <button class="pro-pill" data-open-paywall aria-label="Open Pro plans">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8.5 7.5 12 12 5l4.5 7L21 8.5 19.4 18H4.6L3 8.5Z"/></svg>PRO
+        </button>
+      </div>
+
+      <div class="safety" id="safetyBanner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3Z" stroke-linejoin="round"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".4" fill="currentColor"/></svg>
+        <span><b>Volume safety:</b> sound starts low. Raise it gradually, keep the phone away from your ears, and stop if it feels uncomfortable.</span>
+      </div>
+
+      <p class="free-badge" id="freeBadge">1 free clean included · no account needed</p>
+
+      <section class="hero">
+        <div class="ring-wrap" id="ringWrap">
+          <svg class="ring" viewBox="0 0 232 232" aria-hidden="true">
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e01e37"/><stop offset="1" stop-color="#8f0a22"/>
+            </linearGradient></defs>
+            <circle class="ring-track" cx="116" cy="116" r="108"/>
+            <circle class="ring-prog" id="ringProg" cx="116" cy="116" r="108"/>
+          </svg>
+          <span class="pulse" aria-hidden="true"></span><span class="pulse p2" aria-hidden="true"></span>
+          <button class="big-btn" id="bigBtn" aria-label="Tap to eject water at 165 hertz">
+            <svg id="bigIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3.2c2.8 3.6 5.6 7 5.6 10.1a5.6 5.6 0 1 1-11.2 0C6.4 10.2 9.2 6.8 12 3.2Z"/>
+              <path d="M9.4 13.6a2.7 2.7 0 0 0 2 3.1"/>
+            </svg>
+            <span class="big-label" id="bigLabel">Tap to Eject</span>
+            <span class="big-sub" id="bigSub">165 Hz</span>
+          </button>
+        </div>
+        <p class="status-line" id="statusLine" aria-live="polite">Ready when you are</p>
+        <p class="status-sub" id="statusSub">165 Hz sound vibrations may help eject water from the speaker.</p>
+      </section>
+
+      <section class="controls-card" aria-label="Duration and output level">
+        <div class="chips" role="group" aria-label="Duration">
+          <button data-dur="15">15s</button>
+          <button data-dur="30" class="active">30s</button>
+          <button data-dur="60">60s</button>
+        </div>
+        <div class="slider-row">
+          <span class="lab" id="volLab">Output</span>
+          <input type="range" id="volSlider" min="0" max="100" value="25" aria-labelledby="volLab" />
+          <span class="val" id="volVal">25%</span>
+        </div>
+        <p class="vol-note" id="volNote">Starts low for safety. For a real clean, raise toward max volume.</p>
+      </section>
+
+      <div class="mode-list" role="group" aria-label="Cleaning mode">
+        <button class="mode-card selected" data-mode="water" aria-pressed="true">
+          <span class="m-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c2.8 3.6 5.6 7 5.6 10.1a5.6 5.6 0 1 1-11.2 0C6.4 10.2 9.2 6.8 12 3.2Z"/><path d="M9.4 13.6a2.7 2.7 0 0 0 2 3.1"/></svg></span>
+          <span class="m-main"><span class="m-t">Water Eject</span>
+            <span class="m-d">165 Hz · strong vibration for water in the grille</span></span>
+          <span class="m-state m-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        </button>
+        <button class="mode-card" data-mode="dust" aria-pressed="false">
+          <span class="m-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h9a3 3 0 1 0-3-3M2.5 12.5H16a3 3 0 1 1-3 3M4 17h6"/></svg></span>
+          <span class="m-main"><span class="m-t">Dust Clean</span>
+            <span class="m-d">240–400 Hz sweep · shakes loose dust &amp; lint</span></span>
+          <span class="m-state m-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="m-state m-lock" data-lock-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        </button>
+        <button class="mode-card" data-mode="deep" aria-pressed="false">
+          <span class="m-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h2l2.5-6 3.5 12 3.5-9 2 3H21"/></svg></span>
+          <span class="m-main"><span class="m-t">Deep Clean</span>
+            <span class="m-d">120–1,200 Hz multi-stage sequence · stubborn grime</span></span>
+          <span class="m-state m-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <span class="m-state m-lock" data-lock-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        </button>
+      </div>
+
+      <section class="result-prompt" id="resultPrompt" hidden>
+        <h2>Free clean complete — still muffled?</h2>
+        <p>One cycle often isn't enough after a real splash. <b>Deep Clean</b> runs a guided multi-stage sequence, and Pro adds unlimited repeats until it sounds clear again.</p>
+        <button data-open-paywall="deep">Unlock Deep Clean</button>
+      </section>
+
+      <section class="card">
+        <h2>Before you start</h2>
+        <ol class="steps">
+          <li><span class="n">1</span><span>Remove your phone case and unplug any cables.</span></li>
+          <li><span class="n">2</span><span>Point the speaker downward so water can drain out.</span></li>
+          <li><span class="n">3</span><span>Run 2–3 cycles, then play a song to check the sound.</span></li>
+        </ol>
+      </section>
+      <p class="fineprint">Sound vibration may help clear water and loose dust from the speaker grille. It cannot repair damaged hardware, and results vary — if sound stays muffled, let the phone dry and contact a repair service.</p>
+    </main>
+
+
+    <!-- ===== Test ===== -->
+    <main class="screen" id="screen-test" hidden>
+      <div class="app-head">
+        <div><h1>Test</h1><p>Tone sweep &amp; channel check</p></div>
+        <button class="pro-pill" data-open-paywall aria-label="Open Pro plans">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8.5 7.5 12 12 5l4.5 7L21 8.5 19.4 18H4.6L3 8.5Z"/></svg>PRO
+        </button>
+      </div>
+
+      <div class="safety" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3Z" stroke-linejoin="round"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".4" fill="currentColor"/></svg>
+        <span>Keep volume comfortable, especially above 12 kHz. Use headphones or hold the phone in landscape to hear left vs. right clearly.</span>
+      </div>
+
+      <h2 class="phone-label">Tone Sweep</h2>
+      <section class="clean-card" style="padding-top:16px">
+        <div class="freq-display">
+          <div class="freq-num"><span id="freqNum">165</span> <small>Hz</small></div>
+          <div class="freq-band" id="freqBand">Deep bass · water eject range</div>
+        </div>
+        <div class="lockable" data-lockable>
+        <div class="blurred" data-blur-target>
+        <canvas id="wave" width="640" height="192" aria-hidden="true"></canvas>
+        <div class="slider-row">
+          <span class="lab" style="width:auto">20 Hz</span>
+          <input type="range" id="freqSlider" min="0" max="1000" value="306" aria-label="Frequency, 20 to 20000 hertz" />
+          <span class="val" style="width:auto">20 kHz</span>
+        </div>
+        <div class="preset-grid" role="group" aria-label="Frequency shortcuts">
+          <button data-freq="165" class="active">165 Hz</button>
+          <button data-freq="1000">1 kHz</button>
+          <button data-freq="8000">8 kHz</button>
+          <button data-freq="16000">16 kHz</button>
+        </div>
+        <button class="primary-btn" id="toneBtn">Play Tone</button>
+        <button class="ghost-btn" id="sweepBtn">Auto Sweep · 20 Hz → 20 kHz</button>
+        <p class="vol-note" style="margin-left:0;text-align:center" id="toneNote">Output follows the level set on the Clean tab (25%).</p>
+        </div>
+        <button class="lock-overlay" data-lock-overlay data-open-paywall="tone" aria-label="Unlock tone sweep with Pro">
+          <span class="lo-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <span class="lo-t">Tone sweep is Pro</span>
+          <span class="lo-d">Full 20 Hz–20 kHz playback and auto sweep to shake loose stubborn dust.</span>
+          <span class="lo-cta">Unlock with Pro</span>
+        </button>
+        </div>
+      </section>
+
+      <h2 class="phone-label">Channel Test</h2>
+      <div class="lockable" data-lockable>
+      <div class="channel-grid blurred" data-blur-target>
+        <button class="channel-btn" data-channel="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/></svg>
+          <span class="t">Left</span><span class="d">440 Hz · 3 seconds</span>
+        </button>
+        <button class="channel-btn" data-channel="1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/><path d="M18 7a7.5 7.5 0 0 1 0 10"/></svg>
+          <span class="t">Right</span><span class="d">440 Hz · 3 seconds</span>
+        </button>
+        <button class="channel-btn wide-test" data-channel="0">
+          <span class="t" style="margin-top:0">Both Channels</span>
+          <span class="d">Play the same tone on left and right to compare balance</span>
+        </button>
+      </div>
+      <button class="lock-overlay" data-lock-overlay data-open-paywall="channel" aria-label="Unlock channel tests with Pro">
+        <span class="lo-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        <span class="lo-t">Channel tests are Pro</span>
+        <span class="lo-d">Hear exactly which side is muffled, before and after cleaning.</span>
+        <span class="lo-cta">Unlock with Pro</span>
+      </button>
+      </div>
+
+      <section class="card">
+        <h2>Before / after check</h2>
+        <ol class="steps">
+          <li><span class="n">1</span><span>Play <b>Both Channels</b> and note how muffled it sounds.</span></li>
+          <li><span class="n">2</span><span>Run a Water Eject or Dust Clean cycle.</span></li>
+          <li><span class="n">3</span><span>Play it again — clearer, louder sound means it worked.</span></li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>What each range does</h2>
+        <ol class="steps">
+          <li><span class="n">~</span><span><b>100–250 Hz</b> — strong vibration, best for ejecting water.</span></li>
+          <li><span class="n">~</span><span><b>240–400 Hz</b> — loosens dust, easy to hear clearly.</span></li>
+          <li><span class="n">!</span><span><b>Above 12 kHz</b> — very high pitch. Keep volume low and brief.</span></li>
+        </ol>
+      </section>
+      <p class="test-note">One side silent or crackling after cleaning and drying may point to hardware damage rather than water or dust.</p>
+      <p class="lock-note" data-lock-note><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Tone sweep and channel tests are Pro features, unlocked instantly with your free trial. Your first water eject on the Clean tab is free.</span></p>
+    </main>
+
+    <!-- ===== History ===== -->
+    <main class="screen" id="screen-history" hidden>
+      <div class="app-head">
+        <div><h1>History</h1><p>Your recent cleaning sessions</p></div>
+      </div>
+      <div class="stats-grid" aria-label="Cleaning statistics">
+        <div class="stat-card"><div class="s-num" id="statTotal">0</div><div class="s-lab">Total cleans</div></div>
+        <div class="stat-card"><div class="s-num" id="statDone">0</div><div class="s-lab">Completed</div></div>
+        <div class="stat-card"><div class="s-num" id="statTime">0s</div><div class="s-lab">Cleaning time</div></div>
+      </div>
+      <section class="card">
+        <div class="hist-head"><h2 style="margin:0">Recent activity</h2><button id="clearHist">Clear</button></div>
+        <ul class="hist-list" id="histList"></ul>
+        <p class="hist-empty" id="histEmpty" hidden>No sessions yet.<br>Run your first clean from the Clean tab.</p>
+      </section>
+      <p class="fineprint">History is stored only on this device. Nothing is uploaded.</p>
+    </main>
+
+    <!-- ===== Settings ===== -->
+    <main class="screen" id="screen-settings" hidden>
+      <div class="app-head">
+        <div><h1>Settings</h1><p>Plan, safety and support</p></div>
+      </div>
+      <section class="pro-card">
+        <h2 id="planTitle">Free plan</h2>
+        <p id="planSub">Your first water eject is free. Pro unlocks every mode, tone sweep and channel test — with a 3-day free trial on the yearly plan.</p>
+        <button id="planBtn" data-open-paywall>See Pro Plans</button>
+      </section>
+
+      <p class="group-label">Purchase</p>
+      <div class="group">
+        <button class="row" data-setting="restore"><span class="r-ico" style="background:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5A8.5 8.5 0 1 1 3.6 14"/><path d="M3.5 4.8v5h5"/></svg></span><span class="r-main">Restore Purchases<span class="r-sub">Already bought Pro on this Apple ID?</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+
+      <p class="group-label">Preferences</p>
+      <div class="group">
+        <div class="row"><span class="r-ico" style="background:#c8102e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4v16M17 4v16M3.5 9v6M20.5 9v6M12 7v10"/></svg></span><span class="r-main">Vibration<span class="r-sub">Pulse the phone while a clean is running</span></span><button class="switch" id="prefVibration" role="switch" aria-checked="true" aria-label="Vibration while cleaning"></button></div>
+        <div class="row"><span class="r-ico" style="background:#ff9500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10H4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/></svg></span><span class="r-main">Volume Safety Reminder<span class="r-sub">Show the safety banner on the Clean tab</span></span><button class="switch" id="prefSafety" role="switch" aria-checked="true" aria-label="Volume safety reminder"></button></div>
+      </div>
+
+      <p class="group-label">Safety &amp; guidance</p>
+      <div class="group">
+        <button class="row" data-setting="safety"><span class="r-ico" style="background:#ff9500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.4 3 7.4 7 9 4-1.6 7-4.6 7-9V6l-7-2.5Z"/><path d="m9 11.8 2.2 2.2L15.4 9.8"/></svg></span><span class="r-main">Volume Safety<span class="r-sub">Start low, raise gradually, keep away from ears</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button class="row" data-setting="how"><span class="r-ico" style="background:#c8102e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M3 12h2l2.5-6 3.5 12 3.5-9 2 3H21"/></svg></span><span class="r-main">How It Works<span class="r-sub">Sound vibrations may help eject water &amp; dust</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button class="row" data-setting="intro"><span class="r-ico" style="background:#af52de"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span><span class="r-main">View Introduction<span class="r-sub">Replay the welcome screens</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+
+      <p class="group-label">Support &amp; Legal</p>
+      <div class="group">
+        <button class="row" data-setting="support"><span class="r-ico" style="background:#8f0a22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span class="r-main">Contact Support<span class="r-sub">We usually reply within 2 business days</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button class="row" data-setting="terms"><span class="r-ico" style="background:#8e8e93"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7L19 8v12.5H7v-17Z"/><path d="M13.5 3.5V8.5H19"/></svg></span><span class="r-main">Terms of Use</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button class="row" data-setting="privacy"><span class="r-ico" style="background:#8e8e93"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7L19 8v12.5H7v-17Z"/><path d="M13.5 3.5V8.5H19"/></svg></span><span class="r-main">Privacy Policy<span class="r-sub">No account. Nothing leaves this device</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button class="row" data-setting="about"><span class="r-ico" style="background:#5856d6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".5" fill="currentColor"/></svg></span><span class="r-main">About TonePurge</span><span class="r-val">Version 1.0</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <p class="fineprint">TonePurge uses sound vibrations that may help eject water and loose dust from the speaker grille. It cannot repair damaged hardware. If sound stays muffled after drying, contact a repair service.</p>
+    </main>
+
+    <!-- tab bar -->
+    <nav class="tabbar" aria-label="App tabs">
+      <button class="active" data-tab="clean"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c2.8 3.6 5.6 7 5.6 10.1a5.6 5.6 0 1 1-11.2 0C6.4 10.2 9.2 6.8 12 3.2Z"/></svg>Clean</button>
+      <button data-tab="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/><path d="M18 7a7.5 7.5 0 0 1 0 10"/></svg>Test</button>
+      <button data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5A8.5 8.5 0 1 1 3.6 14"/><path d="M3.5 4.8v5h5"/><path d="M12 8v4.5l3 2"/></svg>History</button>
+      <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Settings</button>
+    </nav>
+
+    <!-- ===== Paywall ===== -->
+    <section class="sheet" id="paywall" aria-label="TonePurge Pro plans" aria-hidden="true">
+      <button class="sheet-close" id="payClose" aria-label="Close plans">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <div class="sheet-scroll">
+        <div class="pay-hero">
+          <div class="pay-ico"><svg class="app-icon" viewBox="0 0 96 96" role="img" aria-label="TonePurge app icon: speaker grille ejecting a water droplet">
+              <defs><linearGradient id="tpIconPay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e01e37"/><stop offset="1" stop-color="#8f0a22"/></linearGradient></defs>
+              <rect width="96" height="96" rx="22" fill="url(#tpIconPay)"/>
+              <rect x="27" y="9" width="42" height="58" rx="11" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="4"/>
+              <g fill="#fff"><circle cx="36" cy="58" r="2.6"/><circle cx="43" cy="58" r="2.6"/><circle cx="50" cy="58" r="2.6"/><circle cx="57" cy="58" r="2.6"/><circle cx="64" cy="58" r="2.6"/></g>
+              <path d="M50 62c4.6 6 9.2 11.6 9.2 16.6a9.2 9.2 0 1 1-18.4 0C40.8 73.6 45.4 68 50 62Z" fill="#fff"/>
+              <path d="M45.8 78.6a4.4 4.4 0 0 0 3.2 5" fill="none" stroke="#c8102e" stroke-width="2.6" stroke-linecap="round"/>
+            </svg></div>
+          <h2 id="payTitle">Get the water out — and keep it clear</h2>
+          <p id="paySub">Unlimited cleans, Deep Clean sequences, and the full tone toolkit.</p>
+        </div>
+
+        <ul class="benefits">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2" stroke-opacity=".35"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg><span><b>Unlimited</b> water eject &amp; dust clean cycles</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2" stroke-opacity=".35"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg><span><b>Deep Clean</b> — guided multi-stage sequence</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2" stroke-opacity=".35"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg><span>Full 20 Hz–20 kHz sweep &amp; channel tests</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2" stroke-opacity=".35"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg><span>No ads, works fully offline</span></li>
+        </ul>
+
+        <div class="plans" role="radiogroup" aria-label="Choose a plan">
+          <button class="plan" data-plan="weekly" role="radio" aria-checked="false">
+            <span class="radio"></span>
+            <span class="p-main"><span class="p-name">Weekly</span>
+              <span class="p-sub" style="display:block">No free trial. Billed every week. Cancel anytime.</span></span>
+            <span><span class="p-price">$4.99</span><span class="p-per" style="display:block">per week</span></span>
+          </button>
+          <button class="plan featured selected" data-plan="yearly" role="radio" aria-checked="true">
+            <span class="plan-tag big">BEST VALUE · 3 DAYS FREE</span>
+            <span class="radio"></span>
+            <span class="p-main"><span class="p-name">Yearly<span class="save-badge">SAVE 92%</span></span>
+              <span class="p-sub" style="display:block">3-day free trial — full Pro, unlimited.<br>Then $19.99/year. Save 92% vs. weekly.</span></span>
+            <span><span class="p-price">$0.38</span><span class="p-per" style="display:block">per week,<br>billed $19.99/yr</span></span>
+          </button>
+          <button class="plan" data-plan="lifetime" role="radio" aria-checked="false">
+            <span class="plan-tag life">PAY ONCE</span>
+            <span class="radio"></span>
+            <span class="p-main"><span class="p-name">Lifetime</span>
+              <span class="p-sub" style="display:block">One payment. Yours forever, no subscription.</span></span>
+            <span><span class="p-price">$34.99</span><span class="p-per" style="display:block">one-time</span></span>
+          </button>
+        </div>
+
+        <div class="timeline" id="trialTimeline" aria-label="How your free trial works"></div>
+        <p class="trial-line" id="trialLine"><b>3 days free</b>, then $19.99/year. Cancel at least 24 hours before the trial ends to avoid being charged.</p>
+
+        <h3 class="pay-section-label">Free vs. Pro</h3>
+        <table class="compare" aria-label="Free and Pro feature comparison">
+          <tr><th></th><th class="free-col" style="text-align:center">Free</th><th class="pro-col">Pro</th></tr>
+          <tr><td>Water Eject</td><td class="free-col">1 clean</td><td class="pro-col">Unlimited</td></tr>
+          <tr><td>Dust Clean &amp; Deep Clean</td><td class="free-col">—</td><td class="pro-col">✓</td></tr>
+          <tr><td>Tone sweep 20 Hz–20 kHz</td><td class="free-col">—</td><td class="pro-col">✓</td></tr>
+          <tr><td>Left / right channel test</td><td class="free-col">—</td><td class="pro-col">✓</td></tr>
+          <tr><td>Works offline, no ads</td><td class="free-col">✓</td><td class="pro-col">✓</td></tr>
+        </table>
+
+        <div class="pay-links">
+          <button id="restoreBtn">Restore Purchases</button>
+          <button data-legal="Terms of Use">Terms of Use</button>
+          <button data-legal="Privacy Policy">Privacy Policy</button>
+        </div>
+        <p class="pay-fine">Payment is charged to your Apple ID at confirmation of purchase. The yearly plan starts with a 3-day free trial; cancel at least 24 hours before the trial ends to avoid being charged. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel anytime in Settings → Apple ID → Subscriptions. Lifetime is a single one-time payment with no renewal.</p>
+      </div>
+      <div class="pay-footer">
+        <button class="primary-btn" id="payCta">Start Free Trial</button>
+        <p class="cta-sub" id="ctaSub"><b>3 days free</b>, then $19.99/year · Cancel anytime</p>
+      </div>
+    </section>
+
+    <!-- ===== Retention offer (shown once on paywall close) ===== -->
+    <section class="retention" id="retention" aria-label="Free trial reminder" aria-hidden="true">
+      <div class="retention-card">
+        <div class="grab" aria-hidden="true"></div>
+        <div class="gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8.5h13V12M12 8v12.5M12 8a2.8 2.8 0 1 1 2.8-2.8C14.8 7 12 8 12 8Zm0 0a2.8 2.8 0 1 0-2.8-2.8C9.2 7 12 8 12 8Z"/></svg></div>
+        <h2>Wait — your 3 days free are still here</h2>
+        <p>Yearly Pro is <b>free for 3 days</b> with full, unlimited access, then <b>$19.99/year</b>. We'll remind you on Day 2 — cancel at least 24 hours before the trial ends in Settings → Apple ID → Subscriptions to avoid being charged.</p>
+        <button class="primary-btn" id="retentionAccept">Start 3-Day Free Trial</button>
+        <button class="retention-decline" id="retentionDecline">No thanks, continue free</button>
+      </div>
+    </section>
+
+    <!-- ===== Onboarding (first launch) ===== -->
+    <section class="onboard" id="onboard" aria-label="Welcome to TonePurge">
+      <button class="ob-skip" id="obSkip">Skip</button>
+      <div class="ob-page" data-ob="0">
+        <div class="ob-icon" style="margin-bottom:34px"><svg class="app-icon" viewBox="0 0 96 96" role="img" aria-label="TonePurge app icon: speaker grille ejecting a water droplet">
+              <defs><linearGradient id="tpIconOb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e01e37"/><stop offset="1" stop-color="#8f0a22"/></linearGradient></defs>
+              <rect width="96" height="96" rx="22" fill="url(#tpIconOb)"/>
+              <rect x="27" y="9" width="42" height="58" rx="11" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="4"/>
+              <g fill="#fff"><circle cx="36" cy="58" r="2.6"/><circle cx="43" cy="58" r="2.6"/><circle cx="50" cy="58" r="2.6"/><circle cx="57" cy="58" r="2.6"/><circle cx="64" cy="58" r="2.6"/></g>
+              <path d="M50 62c4.6 6 9.2 11.6 9.2 16.6a9.2 9.2 0 1 1-18.4 0C40.8 73.6 45.4 68 50 62Z" fill="#fff"/>
+              <path d="M45.8 78.6a4.4 4.4 0 0 0 3.2 5" fill="none" stroke="#c8102e" stroke-width="2.6" stroke-linecap="round"/>
+            </svg></div>
+        <h2>Speaker sounding muffled?</h2>
+        <p>Water or dust in the grille is often the cause. A 165&nbsp;Hz tone creates vibrations that may help eject water and clear the sound.</p>
+      </div>
+      <div class="ob-page" data-ob="1" hidden>
+        <h2>What happened to<br>your speaker?</h2>
+        <p style="margin-bottom:22px">Tell us the problem — we'll set up the right clean for it.</p>
+        <div class="problem-list" role="radiogroup" aria-label="Choose your speaker problem">
+          <button class="problem-card selected" data-problem="water" role="radio" aria-checked="true">
+            <span class="pc-ico" style="background:linear-gradient(150deg,#e01e37,#8f0a22)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c2.8 3.6 5.6 7 5.6 10.1a5.6 5.6 0 1 1-11.2 0C6.4 10.2 9.2 6.8 12 3.2Z"/></svg></span>
+            <span class="pc-main"><span class="pc-t">Water got in</span><span class="pc-d">Dropped in water, rain, or a spill</span></span>
+            <span class="pc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          </button>
+          <button class="problem-card" data-problem="muffled" role="radio" aria-checked="false">
+            <span class="pc-ico" style="background:linear-gradient(150deg,#5856d6,#af52de)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg></span>
+            <span class="pc-main"><span class="pc-t">Sound is muffled</span><span class="pc-d">Calls and music sound quiet or fuzzy</span></span>
+            <span class="pc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          </button>
+          <button class="problem-card" data-problem="dust" role="radio" aria-checked="false">
+            <span class="pc-ico" style="background:linear-gradient(150deg,#f6b73c,#f08a1d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h9a3 3 0 1 0-3-3M2.5 12.5H16a3 3 0 1 1-3 3M4 17h6"/></svg></span>
+            <span class="pc-main"><span class="pc-t">Dust &amp; crackling</span><span class="pc-d">Grille looks clogged, sound crackles</span></span>
+            <span class="pc-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          </button>
+        </div>
+      </div>
+      <div class="ob-page" data-ob="2" hidden>
+        <div class="ob-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h2l2.5-6 3.5 12 3.5-9 2 3H21"/></svg></div>
+        <h2>Clean, sweep &amp; test</h2>
+        <p>Water eject, dust clean, a full 20&nbsp;Hz–20&nbsp;kHz tone sweep and left/right channel tests — everything runs on your phone, fully offline.</p>
+      </div>
+      <div class="ob-page" data-ob="3" hidden>
+        <div class="ob-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.4 3 7.4 7 9 4-1.6 7-4.6 7-9V6l-7-2.5Z"/><path d="m9 11.8 2.2 2.2L15.4 9.8"/></svg></div>
+        <h2>Safe, simple, free to try</h2>
+        <p>Sound always starts low — you raise it gradually. No account, no uploads. Your first full water eject is free.</p>
+      </div>
+      <div class="ob-dots" id="obDots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+      <button class="ob-cta" id="obNext">Continue</button>
+      <p class="ob-fine" id="obFine">Takes about 30 seconds. Point the speaker downward for best results.</p>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- ================= SIDE NOTES ================= -->
+  <aside class="notes">
+    <p class="kicker">产品原型 · TonePurge 扬声器清洁（美区）· 已对齐 2026-12-15 PRD</p>
+    <div class="notes-brand"><svg class="app-icon" viewBox="0 0 96 96" role="img" aria-label="TonePurge app icon: speaker grille ejecting a water droplet">
+              <defs><linearGradient id="tpIconNotes" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e01e37"/><stop offset="1" stop-color="#8f0a22"/></linearGradient></defs>
+              <rect width="96" height="96" rx="22" fill="url(#tpIconNotes)"/>
+              <rect x="27" y="9" width="42" height="58" rx="11" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="4"/>
+              <g fill="#fff"><circle cx="36" cy="58" r="2.6"/><circle cx="43" cy="58" r="2.6"/><circle cx="50" cy="58" r="2.6"/><circle cx="57" cy="58" r="2.6"/><circle cx="64" cy="58" r="2.6"/></g>
+              <path d="M50 62c4.6 6 9.2 11.6 9.2 16.6a9.2 9.2 0 1 1-18.4 0C40.8 73.6 45.4 68 50 62Z" fill="#fff"/>
+              <path d="M45.8 78.6a4.4 4.4 0 0 0 3.2 5" fill="none" stroke="#c8102e" stroke-width="2.6" stroke-linecap="round"/>
+            </svg><div><div class="nb-name">TonePurge: Speaker Cleaner Hz</div><div class="nb-sub">Free Smart Cleaner for iPhone · 图标 02 号：crimson 底、手机底部喇叭口格栅排出一颗大水滴</div></div></div>
+    <h2>Stitch 视觉 + 强付费墙，<br>不用 AI、不用后端</h2>
+    <p class="lede">已按最新确认信息小改：品牌 TonePurge、副标题 Free Smart Cleaner for iPhone、最终定价与 02 号图标；视觉骨架不变——浅色 Apple HIG 风格、深红主色、圆角分组卡片，付费墙保留全部强转化机制，且不放任何假评分、假用户数或假评价。手机进水、扬声器发闷是即时刚需：165Hz 低频正弦波震动振膜排水除尘，全部本地生成音频，零调用成本、离线可用，2–3 天可出 MVP。</p>
+
+    <div class="note-grid">
+      <section class="note-card">
+        <h3>核心功能（原型均可点）</h3>
+        <ul>
+          <li><b>首次启动</b>：4 页引导（含问题选择：进水/声音闷/灰尘）→ 个性化付费墙（可关闭，不误导）</li>
+          <li><b>一键排水</b>：首页中央大圆 Tap to Eject（165Hz）+ 计时进度环，免费完整体验一次</li>
+          <li><b>模式卡</b>：Water Eject 165Hz / Dust Clean 240–400Hz / Deep Clean 120–1,200Hz，后两者 Pro 解锁、真扫频发声</li>
+          <li><b>Test 页</b>：扫频滑杆 + 165Hz/1kHz/8kHz/16kHz 快捷档 + 左右声道测试，Pro 解锁</li>
+          <li><b>History / Settings</b>：统计卡 + 活动列表；Pro 横幅、偏好开关（震动/安全提醒，真生效）、Support &amp; Legal、恢复购买</li>
+        </ul>
+      </section>
+      <section class="note-card">
+        <h3>变现（强付费墙版）</h3>
+        <ul>
+          <li><b>个性化</b>：引导页选问题（进水/闷/灰尘），付费墙标题直接呼应所选问题</li>
+          <li><b>Free vs Pro 对比表</b>：免费一次排水 vs Pro 不限次与全部模式；无假社会证明（无真实商店数据就不放评分/评价）</li>
+          <li><b>年 $19.99</b> 默认选中并放大：Best Value、≈$0.38/周、<b>省 92%</b> vs 周付；3 天试用时间线（今天免费 → Day 2 提醒 → Day 3 扣费可取消）</li>
+          <li><b>周 $4.99 无试用</b> 价格锚点；<b>终身买断 $34.99</b> 一次性、同屏可见，对冲竞品「永不订阅」打法</li>
+          <li><b>挽留弹窗</b>：首次关付费墙弹一次，重申 3 天免费试用价值（不承诺未在商店配置核实的延长试用），价格与取消路径写明，拒绝即放行</li>
+          <li><b>情境锁定</b>：免费排水后结果卡推 Deep Clean；扫频/声道模糊预览锁定，点开直达付费墙</li>
+          <li><b>粘性 CTA</b>：Start Free Trial 常驻底部；关闭钮清晰、价格/周期/试用/取消/恢复购买/条款隐私齐全，无虚假倒计时、不夸大功效，避开误导订阅审核雷区</li>
+        </ul>
+      </section>
+      <section class="note-card">
+        <h3>ASO：唯一主词 + 覆盖词</h3>
+        <p><span class="kw">speaker cleaner</span></p>
+        <ul style="margin-top:8px">
+          <li><b>唯一主词</b> speaker cleaner：点点美国 <b>6160/47</b>。标题 TonePurge: Speaker Cleaner Hz 围绕它组织；water eject、dust、sound test 等不再列为 ASO 主词。</li>
+          <li><b>副标题</b> Free Smart Cleaner for iPhone：覆盖头部高热词 free / smart / iphone，组合 free cleaner、smart cleaner、iphone speaker。</li>
+          <li><b>关键词栏（100/100）</b>：<span style="overflow-wrap:anywhere">phone,waves,remove,water,eject,dust,sound,test,frequency,generator,volume,boost,fix,wet,stereo,sweep</span></li>
+          <li>其中 phone / waves / remove / frequency generator 是已核对的头部高热覆盖词；water / eject / dust / sound / test 等场景词热度未核实，只作场景覆盖，不宣称高热。</li>
+          <li><b>不覆盖</b> airpods / instagram / virus cleaner / cleartune / claro：商标或搜索意图不符。</li>
+        </ul>
+      </section>
+      <section class="note-card">
+        <h3>上架注意</h3>
+        <ul>
+          <li>功能做够料（扫频/声道/历史/指引）过苹果最低功能审核</li>
+          <li>文案不承诺「100% 修复」，写明硬件损坏无法靠声波解决</li>
+          <li>试用条款、取消路径、恢复购买在付费墙明示，降退款与差评</li>
+          <li>一次性工具属性强，靠 ASO 排名持续吃搜索流量</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="try-hint">
+      <b>试原型：</b>刷新即重播首次启动流程（4 页引导选问题 → 个性化付费墙，正式版仅首次）。第一次关付费墙会弹挽留弹窗（重申 3 天免费试用），拒绝后可免费完整跑一次排水（选 15s 最快，<b>真的发声</b>，默认 25% 输出，先把设备音量调低）；排水完成后结果卡推 Deep Clean，扫频/声道为模糊锁定预览。点付费墙主按钮或接受挽留弹窗即模拟解锁全部功能。历史为原型演示记录，运行后新增真实记录。
+    </div>
+  </aside>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- toast ---------- */
+  var toastEl = $("#toast"), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------- audio engine ---------- */
+  var ctx = null, osc = null, gainNode = null, panNode = null;
+  var volumePct = 25;
+  function ensureCtx(){
+    if(!ctx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      ctx = new AC();
+    }
+    if(ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  function gainFor(pct){ return Math.pow(pct/100, 1.5) * 0.45; } // capped for safety
+  function startTone(freq, pan){
+    if(!ensureCtx()){ toast("Audio is not supported in this browser."); return false; }
+    stopTone(true);
+    osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gainNode = ctx.createGain();
+    gainNode.gain.setValueAtTime(0, ctx.currentTime);
+    gainNode.gain.linearRampToValueAtTime(gainFor(volumePct), ctx.currentTime + 0.12);
+    if(ctx.createStereoPanner){
+      panNode = ctx.createStereoPanner();
+      panNode.pan.value = pan || 0;
+      osc.connect(gainNode); gainNode.connect(panNode); panNode.connect(ctx.destination);
+    } else {
+      panNode = null;
+      osc.connect(gainNode); gainNode.connect(ctx.destination);
+    }
+    osc.start();
+    return true;
+  }
+  function stopTone(immediate){
+    if(osc){
+      var o = osc, g = gainNode;
+      try{
+        if(g && ctx){
+          g.gain.cancelScheduledValues(ctx.currentTime);
+          g.gain.setValueAtTime(g.gain.value, ctx.currentTime);
+          g.gain.linearRampToValueAtTime(0, ctx.currentTime + (immediate ? 0.03 : 0.15));
+        }
+        o.stop(ctx.currentTime + (immediate ? 0.05 : 0.18));
+      }catch(e){}
+      osc = null; gainNode = null; panNode = null;
+    }
+    if(navigator.vibrate) navigator.vibrate(0);
+  }
+  function setFreq(f){ if(osc && ctx) osc.frequency.setTargetAtTime(f, ctx.currentTime, 0.03); }
+  function setGainLive(){ if(gainNode && ctx) gainNode.gain.setTargetAtTime(gainFor(volumePct), ctx.currentTime, 0.05); }
+
+  /* ---------- state ---------- */
+  var mode = "water";           // water | dust
+  var duration = 30;
+  var cleaning = null;          // {startedAt, timer, vibTimer}
+  var tonePlaying = false, sweeping = false, sweepTimer = null;
+  var channelTimer = null, channelBtn = null;
+  var isPro = false;        // prototype entitlement (simulated purchase)
+  var freeUsed = false;     // one full free water eject
+  var selectedProblem = "water";  // onboarding personalization
+  var retentionShown = false;     // retention offer shows once per session
+  var vibrationOn = true;         // Settings preference
+  function buzz(pattern){ if(vibrationOn && navigator.vibrate) navigator.vibrate(pattern); }
+  function requirePro(feature){
+    if(isPro) return true;
+    openPaywall(feature);
+    return false;
+  }
+  function refreshEntitlementUI(){
+    var badge = $("#freeBadge");
+    if(isPro){
+      badge.textContent = "Pro unlocked · unlimited cleans";
+      badge.classList.remove("used");
+      $("#planTitle").textContent = "Pro is active";
+      $("#planSub").textContent = "Every mode, tone sweep and channel test is unlocked on this device. Manage your plan anytime in Settings → Apple ID → Subscriptions.";
+      $("#planBtn").textContent = "Manage Plan";
+    } else if(freeUsed){
+      badge.textContent = "Free clean used · unlock Pro to continue";
+      badge.classList.add("used");
+    } else {
+      badge.textContent = "1 free clean included · no account needed";
+      badge.classList.remove("used");
+    }
+    $$("[data-lock-icon]").forEach(function(el){ el.style.display = isPro ? "none" : ""; });
+    $$("[data-lock-note]").forEach(function(el){ el.style.display = isPro ? "none" : ""; });
+    $$("[data-lock-overlay]").forEach(function(el){ el.style.display = isPro ? "none" : ""; });
+    $$("[data-blur-target]").forEach(function(el){ el.classList.toggle("blurred", !isPro); });
+    if(isPro) $("#resultPrompt").hidden = true;
+  }
+
+  var MODES = {
+    water:{ label:"Tap to Eject", sub:"165 Hz", freq:165, runTitle:"Ejecting water…",
+      ready:"Ready when you are",
+      readySub:"165 Hz sound vibrations may help eject water from the speaker.",
+      runSub:"Point the speaker downward. Keep it running…",
+      done:"Cycle complete", histName:"Water Eject", histDetail:"165 Hz" },
+    dust:{ label:"Tap to Clean", sub:"240–400 Hz", freq:240, runTitle:"Cleaning dust…",
+      ready:"Ready when you are",
+      readySub:"A 240–400 Hz sweep may help shake loose dust from the grille.",
+      runSub:"Hold the phone speaker-side down…",
+      done:"Cycle complete", histName:"Dust Clean", histDetail:"240–400 Hz sweep" },
+    deep:{ label:"Tap to Deep Clean", sub:"120–1,200 Hz", freq:120, runTitle:"Deep cleaning…",
+      ready:"Ready when you are",
+      readySub:"A multi-stage 120–1,200 Hz sequence for stubborn water and grime.",
+      runSub:"Keep the speaker facing down through every stage…",
+      done:"Deep Clean complete", histName:"Deep Clean", histDetail:"120–1,200 Hz sequence" }
+  };
+
+  /* ---------- history ---------- */
+  var history = [
+    { name:"Water Eject", detail:"165 Hz · 30s", when:"Today, 9:12 AM", done:true, secs:30 },
+    { name:"Dust Clean", detail:"240–400 Hz sweep · 30s", when:"Yesterday, 6:48 PM", done:true, secs:30 },
+    { name:"Water Eject", detail:"165 Hz · 15s", when:"Yesterday, 6:44 PM", done:false, secs:15 }
+  ];
+  var dropSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c2.8 3.6 5.6 7 5.6 10.1a5.6 5.6 0 1 1-11.2 0C6.4 10.2 9.2 6.8 12 3.2Z"/></svg>';
+  function renderHistory(){
+    var list = $("#histList");
+    list.innerHTML = "";
+    history.forEach(function(h){
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="hist-ico">' + dropSvg + '</span>' +
+        '<span class="hist-main"><span class="t"></span><span class="d" style="display:block"></span></span>' +
+        '<span class="hist-badge"></span>';
+      li.querySelector(".t").textContent = h.name;
+      li.querySelector(".d").textContent = h.detail + " · " + h.when;
+      var b = li.querySelector(".hist-badge");
+      b.textContent = h.done ? "Completed" : "Stopped";
+      if(!h.done){ b.style.color = "#b26a00"; b.style.background = "rgba(240,170,40,.16)"; }
+      list.appendChild(li);
+    });
+    var doneCount = 0, totalSecs = 0;
+    history.forEach(function(h){ if(h.done) doneCount++; totalSecs += h.secs || 0; });
+    $("#statTotal").textContent = history.length;
+    $("#statDone").textContent = doneCount;
+    $("#statTime").textContent = totalSecs >= 60
+      ? Math.floor(totalSecs / 60) + "m " + (totalSecs % 60) + "s" : totalSecs + "s";
+    $("#histEmpty").hidden = history.length > 0;
+    $("#clearHist").style.visibility = history.length ? "visible" : "hidden";
+  }
+  renderHistory();
+  $("#clearHist").addEventListener("click", function(){
+    history = []; renderHistory(); toast("History cleared.");
+  });
+  function addHistory(name, detail, secs, done){
+    var now = new Date();
+    var when = "Today, " + now.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+    history.unshift({ name:name, detail:detail + " · " + secs + "s", when:when, done:done, secs:secs });
+    renderHistory();
+  }
+
+  /* ---------- clean screen ---------- */
+  var ring = $("#ringProg"), CIRC = 2 * Math.PI * 108;
+  ring.style.strokeDasharray = CIRC;
+  ring.style.strokeDashoffset = CIRC;
+  function setRing(frac){ ring.style.strokeDashoffset = CIRC * (1 - Math.max(0, Math.min(1, frac))); }
+
+  function refreshModeUI(){
+    var m = MODES[mode];
+    $("#bigLabel").textContent = m.label;
+    $("#bigSub").textContent = m.sub;
+    $("#statusLine").textContent = m.ready;
+    $("#statusSub").textContent = m.readySub;
+    $("#bigBtn").setAttribute("aria-label", m.label + " · " + m.sub);
+    setRing(0);
+  }
+  $$(".mode-card[data-mode]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var m = btn.getAttribute("data-mode");
+      if(m !== "water" && !requirePro(m)) return;
+      if(cleaning) stopClean(false);
+      mode = m;
+      $$(".mode-card[data-mode]").forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle("selected", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      refreshModeUI();
+    });
+  });
+  $$(".chips button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      duration = parseInt(btn.getAttribute("data-dur"), 10);
+      $$(".chips button").forEach(function(b){ b.classList.toggle("active", b === btn); });
+      if(!cleaning) $("#bigSub").textContent = MODES[mode].sub;
+    });
+  });
+
+  var volSlider = $("#volSlider");
+  volSlider.addEventListener("input", function(){
+    volumePct = parseInt(volSlider.value, 10);
+    $("#volVal").textContent = volumePct + "%";
+    var note = $("#volNote");
+    if(volumePct >= 80){
+      note.textContent = "High output — keep the phone away from your ears.";
+      note.classList.add("hot");
+    } else {
+      note.textContent = "Starts low for safety. For a real clean, raise toward max volume.";
+      note.classList.remove("hot");
+    }
+    $("#toneNote").textContent = "Output follows the level set on the Clean tab (" + volumePct + "%).";
+    setGainLive();
+  });
+
+  function fmtLeft(s){ return s + "s left"; }
+  function startClean(){
+    stopToneMode(); stopChannel();
+    var m = MODES[mode];
+    if(!startTone(m.freq, 0)) return;
+    var startedAt = Date.now();
+    cleaning = { startedAt: startedAt };
+    $("#ringWrap").classList.add("running");
+    $("#bigLabel").textContent = "Stop";
+    $("#statusLine").textContent = m.runTitle;
+    $("#statusSub").textContent = m.runSub;
+    $("#bigBtn").setAttribute("aria-label", "Stop cleaning");
+    buzz([120, 80, 120, 80, 200]);
+    cleaning.vibTimer = setInterval(function(){ buzz(90); }, 1400);
+    cleaning.timer = setInterval(function(){
+      var elapsed = (Date.now() - startedAt) / 1000;
+      if(mode === "dust" || mode === "deep"){
+        var phase = (elapsed % 2) / 2;                 // 0→1→0 triangle
+        var tri = phase < 0.5 ? phase * 2 : 2 - phase * 2;
+        if(mode === "dust") setFreq(240 + tri * 160);          // 240–400 Hz
+        else setFreq(Math.round(120 * Math.pow(10, tri)));     // 120–1,200 Hz log sweep
+      }
+      setRing(elapsed / duration);
+      $("#bigSub").textContent = fmtLeft(Math.max(0, Math.ceil(duration - elapsed)));
+      if(elapsed >= duration) stopClean(true);
+    }, 100);
+    $("#bigSub").textContent = fmtLeft(duration);
+  }
+  function stopClean(completed){
+    if(!cleaning) return;
+    var elapsed = Math.round((Date.now() - cleaning.startedAt) / 1000);
+    clearInterval(cleaning.timer);
+    clearInterval(cleaning.vibTimer);
+    cleaning = null;
+    stopTone(false);
+    $("#ringWrap").classList.remove("running");
+    var m = MODES[mode];
+    if(completed){
+      setRing(1);
+      $("#statusLine").textContent = m.done;
+      $("#statusSub").textContent = "Play a song to check — repeat if it still sounds muffled.";
+      buzz([60, 60, 60]);
+      addHistory(m.histName, m.histDetail, duration, true);
+      toast("Cycle complete. How does it sound now?");
+      if(!isPro && mode === "water" && !freeUsed){
+        freeUsed = true;
+        refreshEntitlementUI();
+        $("#resultPrompt").hidden = false;
+        setTimeout(function(){ if(!isPro) openPaywall("freeDone"); }, 1600);
+      }
+    } else {
+      setRing(0);
+      $("#statusLine").textContent = "Stopped";
+      $("#statusSub").textContent = m.readySub;
+      if(elapsed >= 3) addHistory(m.histName, m.histDetail, elapsed, false);
+    }
+    $("#bigLabel").textContent = m.label;
+    $("#bigSub").textContent = m.sub;
+    $("#bigBtn").setAttribute("aria-label", m.label + " · " + m.sub);
+  }
+  $("#bigBtn").addEventListener("click", function(){
+    if(cleaning){ stopClean(false); return; }
+    if(mode === "water" && !isPro && freeUsed){ openPaywall("freeDone"); return; }
+    startClean();
+  });
+
+  /* ---------- tone screen ---------- */
+  var freqSlider = $("#freqSlider");
+  function sliderToFreq(v){ return Math.round(20 * Math.pow(1000, v / 1000)); } // 20 → 20000 log
+  function freqToSlider(f){ return Math.round(1000 * Math.log(f / 20) / Math.log(1000)); }
+  function bandFor(f){
+    if(f < 100) return "Sub-bass · mostly felt, barely heard";
+    if(f < 250) return "Deep bass · water eject range";
+    if(f < 2000) return "Midrange · dust loosening, clearly audible";
+    if(f < 8000) return "Treble · bright and piercing at high volume";
+    if(f < 12000) return "High treble · keep volume low";
+    return "Very high pitch · low volume, brief tests only";
+  }
+  var exactFreq = 165; // preset taps keep their exact value (slider is log-mapped)
+  function currentFreq(){ return exactFreq !== null ? exactFreq : sliderToFreq(parseInt(freqSlider.value, 10)); }
+  function refreshFreqUI(){
+    var f = currentFreq();
+    $("#freqNum").textContent = f.toLocaleString("en-US");
+    $("#freqBand").textContent = bandFor(f);
+    $$(".preset-grid button").forEach(function(b){
+      b.classList.toggle("active", parseInt(b.getAttribute("data-freq"), 10) === f);
+    });
+    if(tonePlaying && !sweeping) setFreq(f);
+    drawWave();
+  }
+  freqSlider.addEventListener("input", function(){
+    exactFreq = null;
+    if(sweeping) stopSweep(false);
+    refreshFreqUI();
+  });
+  $$(".preset-grid button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(sweeping) stopSweep(false);
+      exactFreq = parseInt(btn.getAttribute("data-freq"), 10);
+      freqSlider.value = freqToSlider(exactFreq);
+      refreshFreqUI();
+    });
+  });
+
+  var wave = $("#wave"), wctx = wave.getContext("2d"), wavePhase = 0, waveRaf = null;
+  function drawWave(){
+    var W = wave.width, H = wave.height, f = currentFreq();
+    wctx.clearRect(0, 0, W, H);
+    wctx.strokeStyle = "rgba(0,0,0,.1)";
+    wctx.lineWidth = 1.5;
+    wctx.beginPath(); wctx.moveTo(0, H/2); wctx.lineTo(W, H/2); wctx.stroke();
+    var cycles = 1.5 + Math.log10(f / 20) * 5.5;   // visual density grows with freq
+    var amp = (tonePlaying ? 0.34 : 0.16) * H * (0.35 + volumePct / 100 * 0.65);
+    var grad = wctx.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, "#e01e37"); grad.addColorStop(1, "#8f0a22");
+    wctx.strokeStyle = grad; wctx.lineWidth = 4; wctx.lineCap = "round";
+    wctx.beginPath();
+    for(var x = 0; x <= W; x += 3){
+      var y = H/2 + Math.sin((x / W) * cycles * Math.PI * 2 + wavePhase) * amp;
+      if(x === 0) wctx.moveTo(x, y); else wctx.lineTo(x, y);
+    }
+    wctx.stroke();
+  }
+  function waveLoop(){
+    if(!tonePlaying){ waveRaf = null; drawWave(); return; }
+    wavePhase += 0.22;
+    drawWave();
+    waveRaf = requestAnimationFrame(waveLoop);
+  }
+
+  function stopToneMode(){
+    if(sweeping) stopSweep(false);
+    if(tonePlaying){
+      tonePlaying = false;
+      stopTone(false);
+      var b = $("#toneBtn");
+      b.textContent = "Play Tone"; b.classList.remove("playing");
+      drawWave();
+    }
+  }
+  $("#toneBtn").addEventListener("click", function(){
+    if(tonePlaying){ stopToneMode(); return; }
+    if(!requirePro("tone")) return;
+    if(cleaning) stopClean(false);
+    stopChannel();
+    var f = currentFreq();
+    if(f >= 12000 && volumePct > 50) toast("Very high pitch — output capped. Keep it brief.");
+    if(!startTone(f, 0)) return;
+    tonePlaying = true;
+    var b = this;
+    b.textContent = "Stop Tone"; b.classList.add("playing");
+    if(!waveRaf) waveLoop();
+  });
+
+  function stopSweep(finished){
+    sweeping = false;
+    clearInterval(sweepTimer);
+    var b = $("#sweepBtn");
+    b.disabled = false;
+    b.textContent = "Auto Sweep · 20 Hz → 20 kHz";
+    if(finished){
+      stopToneMode();
+      toast("Sweep complete.");
+    }
+  }
+  $("#sweepBtn").addEventListener("click", function(){
+    if(sweeping) return;
+    if(!requirePro("tone")) return;
+    if(cleaning) stopClean(false);
+    stopChannel();
+    if(!tonePlaying){
+      if(!startTone(20, 0)) return;
+      tonePlaying = true;
+      var tb = $("#toneBtn");
+      tb.textContent = "Stop Tone"; tb.classList.add("playing");
+      if(!waveRaf) waveLoop();
+    }
+    sweeping = true;
+    exactFreq = null;
+    var b = this;
+    b.disabled = true;
+    var startedAt = Date.now(), SWEEP_MS = 12000;
+    sweepTimer = setInterval(function(){
+      var t = (Date.now() - startedAt) / SWEEP_MS;
+      if(t >= 1){
+        freqSlider.value = 1000; refreshFreqUI();
+        stopSweep(true);
+        return;
+      }
+      freqSlider.value = Math.round(t * 1000);
+      var f = currentFreq();
+      $("#freqNum").textContent = f.toLocaleString("en-US");
+      $("#freqBand").textContent = bandFor(f);
+      setFreq(f);
+      b.textContent = "Sweeping… " + Math.ceil((1 - t) * 12) + "s";
+    }, 80);
+  });
+
+  /* ---------- channel test ---------- */
+  function stopChannel(){
+    clearTimeout(channelTimer);
+    if(channelBtn){ channelBtn.classList.remove("active"); channelBtn = null; }
+  }
+  $$(".channel-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(!isPro && btn !== channelBtn){ openPaywall("channel"); return; }
+      var wasActive = btn === channelBtn;
+      if(cleaning) stopClean(false);
+      stopToneMode();
+      stopChannel(); stopTone(true);
+      if(wasActive) return;
+      var pan = parseFloat(btn.getAttribute("data-channel"));
+      if(!startTone(440, pan)) return;
+      channelBtn = btn;
+      btn.classList.add("active");
+      channelTimer = setTimeout(function(){
+        stopTone(false); stopChannel();
+      }, 3000);
+    });
+  });
+
+
+  /* ---------- tabs ---------- */
+  $$(".tabbar button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var tab = btn.getAttribute("data-tab");
+      $$(".tabbar button").forEach(function(b){ b.classList.toggle("active", b === btn); });
+      ["clean","test","history","settings"].forEach(function(name){
+        $("#screen-" + name).hidden = name !== tab;
+      });
+      if(tab === "test") drawWave();
+    });
+  });
+
+  /* ---------- paywall ---------- */
+  var paywall = $("#paywall");
+  var PAY_CONTEXT = {
+    freeDone:"Your free clean is complete. Unlock unlimited cleans, every mode and the full tone toolkit.",
+    dust:"Dust Clean is part of Pro — along with unlimited water eject and channel tests.",
+    deep:"Deep Clean is part of Pro — a guided multi-stage sequence for stubborn grime.",
+    tone:"Tone playback and auto sweep are part of Pro, with the full 20 Hz–20 kHz range.",
+    channel:"Left/right channel tests are part of Pro — check your sound before and after cleaning."
+  };
+  var PROBLEM_COPY = {
+    water:  { title:"Get the water out — and keep it clear",
+              sub:"You told us water got in. Pro gives you unlimited eject cycles and Deep Clean until it sounds clear again." },
+    muffled:{ title:"Bring back clear, full sound",
+              sub:"You told us the sound is muffled. Pro unlocks Deep Clean, tone sweep and channel tests to find and clear the cause." },
+    dust:   { title:"Shake the dust out for good",
+              sub:"You told us it's dust and crackling. Pro unlocks Dust Clean, Deep Clean and the full tone sweep." }
+  };
+  function openPaywall(context){
+    var pc = PROBLEM_COPY[selectedProblem] || PROBLEM_COPY.water;
+    $("#payTitle").textContent = pc.title;
+    $("#paySub").textContent = PAY_CONTEXT[context] || pc.sub;
+    paywall.querySelector(".sheet-scroll").scrollTop = 0;
+    paywall.classList.add("open");
+    paywall.setAttribute("aria-hidden", "false");
+  }
+  function closePaywall(){
+    paywall.classList.remove("open");
+    paywall.setAttribute("aria-hidden", "true");
+  }
+  $$("[data-open-paywall]").forEach(function(b){
+    b.addEventListener("click", function(){
+      openPaywall(b.getAttribute("data-open-paywall") || undefined);
+    });
+  });
+  /* retention: restate the 3-day trial once, the first time the paywall is closed */
+  var retention = $("#retention");
+  function hideRetention(){
+    retention.classList.remove("open");
+    retention.setAttribute("aria-hidden", "true");
+  }
+  $("#payClose").addEventListener("click", function(){
+    if(!isPro && !retentionShown){
+      retentionShown = true;
+      retention.classList.add("open");
+      retention.setAttribute("aria-hidden", "false");
+      return;
+    }
+    closePaywall();
+  });
+  $("#retentionDecline").addEventListener("click", function(){
+    hideRetention();
+    closePaywall();
+  });
+  $("#retentionAccept").addEventListener("click", function(){
+    isPro = true;
+    refreshEntitlementUI();
+    hideRetention();
+    closePaywall();
+    toast("Prototype: 3-day free trial started, then $19.99/year. No real purchase was made.");
+  });
+
+  var PLANS = {
+    weekly:  { cta:"Continue — $4.99/week",
+               sub:"<b>$4.99/week</b> · Cancel anytime",
+               line:"<b>$4.99/week</b>, billed weekly. Cancel anytime in Settings → Subscriptions.",
+               timeline:[["Today","Full Pro access starts"],["Each week","$4.99 renews automatically"],["Anytime","Cancel in Settings, keep access to period end"]] },
+    yearly:  { cta:"Start Free Trial",
+               sub:"<b>3 days free</b>, then $19.99/year · Cancel anytime",
+               line:"<b>3 days free</b>, then $19.99/year. Cancel at least 24 hours before the trial ends to avoid being charged.",
+               timeline:[["Today","3 days free, full Pro access"],["Day 2","We remind you before it ends"],["Day 3","$19.99/year unless you cancel"]] },
+    lifetime:{ cta:"Continue — $34.99 once",
+               sub:"<b>One payment of $34.99</b> · No subscription",
+               line:"<b>One payment of $34.99.</b> No subscription, no renewal — Pro is yours for life.",
+               timeline:[["Today","Pay $34.99 once"],["Forever","Every Pro feature unlocked"],["Never","No renewal, nothing to cancel"]] }
+  };
+  function renderTimeline(key){
+    var steps = PLANS[key].timeline;
+    $("#trialTimeline").innerHTML = steps.map(function(s, i){
+      return '<div class="tl-step' + (i === 0 ? " first" : "") + '">' +
+        '<div class="tl-dot">' + (i === 0 ? "✓" : (i + 1)) + "</div>" +
+        '<div class="tl-when"></div><div class="tl-what"></div></div>';
+    }).join("");
+    $$("#trialTimeline .tl-step").forEach(function(el, i){
+      el.querySelector(".tl-when").textContent = steps[i][0];
+      el.querySelector(".tl-what").textContent = steps[i][1];
+    });
+  }
+  renderTimeline("yearly");
+  $$(".plan").forEach(function(plan){
+    plan.addEventListener("click", function(){
+      $$(".plan").forEach(function(p){
+        var on = p === plan;
+        p.classList.toggle("selected", on);
+        p.setAttribute("aria-checked", on ? "true" : "false");
+      });
+      var key = plan.getAttribute("data-plan");
+      var cfg = PLANS[key];
+      $("#payCta").textContent = cfg.cta;
+      $("#ctaSub").innerHTML = cfg.sub;
+      $("#trialLine").innerHTML = cfg.line;
+      renderTimeline(key);
+    });
+  });
+  $("#payCta").addEventListener("click", function(){
+    isPro = true;
+    refreshEntitlementUI();
+    closePaywall();
+    toast("Prototype: Pro unlocked for this session. No real purchase was made.");
+  });
+  $("#restoreBtn").addEventListener("click", function(){
+    toast(isPro ? "Pro is already active on this device."
+                : "No previous purchase found for this Apple ID.");
+  });
+  $$("[data-legal]").forEach(function(b){
+    b.addEventListener("click", function(){
+      toast(b.getAttribute("data-legal") + " page opens here in the real app.");
+    });
+  });
+
+  /* ---------- settings ---------- */
+  var SETTING_MSG = {
+    restore: null,
+    safety: "Start low, raise gradually, keep the phone away from your ears, and stop if it feels uncomfortable.",
+    how: "165 Hz vibrations may help eject water; sweeping tones may help loosen dust. Hardware damage needs a repair service.",
+    support: "Support email opens here in the real app.",
+    terms: "Terms of Use page opens here in the real app.",
+    privacy: "Privacy Policy page opens here in the real app. No account, nothing leaves this device.",
+    about: "TonePurge 1.0 — sound-based speaker cleaning, fully offline."
+  };
+  $$("[data-setting]").forEach(function(row){
+    row.addEventListener("click", function(){
+      var key = row.getAttribute("data-setting");
+      if(key === "intro"){ showOnboarding(); return; }
+      if(key === "restore"){
+        toast(isPro ? "Pro is already active on this device."
+                    : "No previous purchase found for this Apple ID.");
+        return;
+      }
+      toast(SETTING_MSG[key]);
+    });
+  });
+
+  /* ---------- preferences ---------- */
+  function wireSwitch(id, onChange){
+    var el = $(id);
+    el.addEventListener("click", function(){
+      var on = el.getAttribute("aria-checked") !== "true";
+      el.setAttribute("aria-checked", on ? "true" : "false");
+      onChange(on);
+    });
+  }
+  wireSwitch("#prefVibration", function(on){
+    vibrationOn = on;
+    if(!on && navigator.vibrate) navigator.vibrate(0);
+    toast(on ? "Vibration on during cleans." : "Vibration off.");
+  });
+  wireSwitch("#prefSafety", function(on){
+    $("#safetyBanner").style.display = on ? "" : "none";
+    toast(on ? "Volume safety reminder shown." : "Volume safety reminder hidden.");
+  });
+
+  /* ---------- onboarding: 4 pages, then paywall ---------- */
+  var obPage = 0, OB_LAST = 3;
+  $$(".problem-card").forEach(function(card){
+    card.addEventListener("click", function(){
+      selectedProblem = card.getAttribute("data-problem");
+      $$(".problem-card").forEach(function(c){
+        var on = c === card;
+        c.classList.toggle("selected", on);
+        c.setAttribute("aria-checked", on ? "true" : "false");
+      });
+    });
+  });
+  function renderOb(){
+    $$(".ob-page").forEach(function(pg){
+      pg.hidden = parseInt(pg.getAttribute("data-ob"), 10) !== obPage;
+    });
+    $$("#obDots span").forEach(function(d, i){ d.classList.toggle("on", i === obPage); });
+    $("#obNext").textContent = obPage === OB_LAST ? "Try My Free Clean" : "Continue";
+    $("#obSkip").style.visibility = obPage === OB_LAST ? "hidden" : "visible";
+  }
+  function showOnboarding(){
+    obPage = 0; renderOb();
+    $("#onboard").classList.remove("gone");
+  }
+  function finishOnboarding(){
+    $("#onboard").classList.add("gone");
+    setTimeout(function(){ openPaywall(); }, 320);
+  }
+  $("#obNext").addEventListener("click", function(){
+    if(obPage < OB_LAST){ obPage++; renderOb(); }
+    else finishOnboarding();
+  });
+  $("#obSkip").addEventListener("click", finishOnboarding);
+  var obTouchX = null;
+  $("#onboard").addEventListener("touchstart", function(e){ obTouchX = e.touches[0].clientX; }, {passive:true});
+  $("#onboard").addEventListener("touchend", function(e){
+    if(obTouchX === null) return;
+    var dx = e.changedTouches[0].clientX - obTouchX;
+    obTouchX = null;
+    if(dx < -48 && obPage < OB_LAST){ obPage++; renderOb(); }
+    if(dx > 48 && obPage > 0){ obPage--; renderOb(); }
+  }, {passive:true});
+  renderOb();
+
+  refreshModeUI();
+  refreshFreqUI();
+  refreshEntitlementUI();
+})();
+</script>
+</body>
+</html>
