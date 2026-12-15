@@ -40,16 +40,22 @@ export default {
   onHide() { this.stop(false) },
   methods: {
     selectMode(m) {
+      if (this.running) return
       if (m.pro && !this.pro) return this.openPaywall(m.name)
       this.current = m
     },
     toggleMain() { this.running ? this.stop(true) : this.start() },
     start() {
+      if (this.running) return
       const m = this.current
       if (!this.pro && m.id === 'water' && this.freeDone) return this.openPaywall('Water Eject')
       if (m.pro && !this.pro) return this.openPaywall(m.name)
       const s = getSettings()
-      playTone(m.file, { ramp: s.ramp })
+      // Consume the free session at start, not on finish: stopping at 59s and
+      // restarting must not grant unlimited free cleans.
+      const isFreeSession = !this.pro && m.id === 'water' && !this.freeDone
+      if (isFreeSession) { markFreeUsed(); this.freeDone = true }
+      playTone(m.file, { ramp: s.ramp, onError: () => { this.stop(false); uni.showToast({ title: 'Audio failed to start', icon: 'none' }) } })
       if (s.haptics) uni.vibrateLong()
       this.running = true; this.remain = m.seconds
       this.timer = setInterval(() => {
@@ -61,8 +67,7 @@ export default {
       const m = this.current
       this.stop(false)
       addHistory(m.name, m.seconds)
-      if (!this.pro && m.id === 'water' && !this.freeDone) {
-        markFreeUsed(); this.freeDone = true
+      if (!this.pro && m.id === 'water') {
         // Happy-moment trigger: right after the free clean works.
         uni.showModal({
           title: 'Hear the difference?',

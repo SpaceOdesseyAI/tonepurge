@@ -37,7 +37,8 @@ export async function purchase(plan) {
       provider: 'appleiap',
       orderInfo: { productid: PRODUCT_IDS[plan] },
       success: (res) => {
-        setPro(true)
+        if (res && res.productid && res.productid !== PRODUCT_IDS[plan]) return reject(new Error('Product mismatch'))
+        setPro(true, plan)
         // Manual finish so the transaction does not redeliver forever.
         if (ch.finishTransaction) ch.finishTransaction(res, () => {}, () => {})
         resolve(res)
@@ -51,8 +52,19 @@ export async function restore() {
   if (!ch || !ch.restoreCompletedTransactions) throw new Error('Restore unavailable on this device.')
   return new Promise((resolve, reject) => {
     ch.restoreCompletedTransactions({ manualFinishTransaction: true }, (res) => {
-      const owned = (res || []).some(t => Object.values(PRODUCT_IDS).includes(t.productid))
-      if (owned) setPro(true)
+      // No backend receipt validation in v1: entitlement expiry is derived from the
+      // latest transactionDate + plan period, so an expired subscription does not
+      // restore Pro forever. 猫哥: verify transactionDate field name in sandbox.
+      let best = null
+      ;(res || []).forEach(t => {
+        const plan = Object.keys(PRODUCT_IDS).find(k => PRODUCT_IDS[k] === t.productid)
+        if (!plan) return
+        const ts = t.transactionDate ? new Date(t.transactionDate).getTime() : Date.now()
+        const exp = plan === 'lifetime' ? Infinity : ts + (plan === 'yearly' ? 365 : 7) * 86400000
+        if (!best || exp > best.exp) best = { plan, ts, exp }
+      })
+      const owned = !!best && best.exp > Date.now()
+      if (owned) setPro(true, best.plan, best.ts)
       ;(res || []).forEach(t => { if (ch.finishTransaction) ch.finishTransaction(t, () => {}, () => {}) })
       resolve(owned)
     }, (err) => reject(err))

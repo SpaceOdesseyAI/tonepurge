@@ -1,6 +1,18 @@
-const K = { free: 'tp_free_used', pro: 'tp_pro', history: 'tp_history', settings: 'tp_settings', paywallSeen: 'tp_paywall_seen' }
-export const isPro = () => !!uni.getStorageSync(K.pro)
-export const setPro = (v) => uni.setStorageSync(K.pro, v ? 1 : '')
+const K = { free: 'tp_free_used', pro: 'tp_pro', proExpiry: 'tp_pro_expiry', proPlan: 'tp_pro_plan', history: 'tp_history', settings: 'tp_settings', paywallSeen: 'tp_paywall_seen' }
+const PERIOD_DAYS = { weekly: 7, yearly: 365 }
+export const isPro = () => {
+  if (!uni.getStorageSync(K.pro)) return false
+  const exp = Number(uni.getStorageSync(K.proExpiry) || 0)
+  return !exp || exp > Date.now() // no expiry stored = lifetime / legacy grant
+}
+// plan: 'weekly' | 'yearly' | 'lifetime'; fromTs: transaction time (ms) when known (restore).
+export const setPro = (v, plan, fromTs) => {
+  if (!v) { uni.setStorageSync(K.pro, ''); uni.setStorageSync(K.proExpiry, ''); uni.setStorageSync(K.proPlan, ''); return }
+  uni.setStorageSync(K.pro, 1)
+  if (plan) uni.setStorageSync(K.proPlan, plan)
+  if (plan === 'lifetime') uni.setStorageSync(K.proExpiry, '')
+  else if (PERIOD_DAYS[plan]) uni.setStorageSync(K.proExpiry, (fromTs || Date.now()) + PERIOD_DAYS[plan] * 86400000)
+}
 export const freeUsed = () => !!uni.getStorageSync(K.free)
 export const markFreeUsed = () => uni.setStorageSync(K.free, 1)
 export const getHistory = () => uni.getStorageSync(K.history) || []

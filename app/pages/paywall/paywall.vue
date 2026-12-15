@@ -16,7 +16,7 @@
 
     <view class="timeline">
       <view class="tl"><text class="tl-dot">●</text><text class="tl-t">Today</text><text class="muted">Full access, $0</text></view>
-      <view class="tl"><text class="tl-dot">●</text><text class="tl-t">Day 2</text><text class="muted">Reminder before trial ends</text></view>
+      <view class="tl"><text class="tl-dot">●</text><text class="tl-t">Day 2</text><text class="muted">Trial still active, full access</text></view>
       <view class="tl"><text class="tl-dot">●</text><text class="tl-t">Day 3</text><text class="muted">Billing starts, cancel anytime before</text></view>
     </view>
 
@@ -68,7 +68,7 @@ import { paywallSeen, markPaywallSeen } from '../../common/store.js'
 export default {
   data() {
     return {
-      plan: 'yearly', prices: { ...FALLBACK_PRICES }, from: '', terms: TERMS_URL, privacy: PRIVACY_URL,
+      plan: 'yearly', busy: false, prices: { ...FALLBACK_PRICES }, from: '', terms: TERMS_URL, privacy: PRIVACY_URL,
       rows: [
         { label: 'Water Eject (165 Hz)', free: true },
         { label: 'Dust Clean mode', free: false },
@@ -102,6 +102,8 @@ export default {
   },
   methods: {
     async buy() {
+      if (this.busy) return
+      this.busy = true
       uni.showLoading({ title: 'Processing…' })
       try {
         await purchase(this.plan)
@@ -110,9 +112,8 @@ export default {
         setTimeout(() => this.exit(), 600)
       } catch (e) {
         uni.hideLoading()
-        if (e && e.errMsg && /cancel/i.test(e.errMsg)) return
-        uni.showToast({ title: 'Purchase failed', icon: 'none' })
-      }
+        if (!(e && e.errMsg && /cancel/i.test(e.errMsg))) uni.showToast({ title: 'Purchase failed', icon: 'none' })
+      } finally { this.busy = false }
     },
     async restore() {
       uni.showLoading({ title: 'Restoring…' })
@@ -123,7 +124,7 @@ export default {
         else uni.showToast({ title: 'No purchase found', icon: 'none' })
       } catch (e) { uni.hideLoading(); uni.showToast({ title: 'Restore failed', icon: 'none' }) }
     },
-    open(url) { plus.runtime.openURL(url) },
+    open(url) { if (typeof plus !== 'undefined') plus.runtime.openURL(url); else uni.setClipboardData({ data: url }) },
     close() {
       // First-close retention. NOTE: an extended 7-day trial offer must be configured
       // in App Store Connect (introductory/promotional offer) before copy may promise it.
@@ -132,7 +133,7 @@ export default {
         markPaywallSeen()
         uni.showModal({
           title: 'Before you go',
-          content: 'Your 3-day free trial gives full, unlimited access to every mode. No charge today, and we remind you before it ends.',
+          content: 'Your 3-day free trial gives full, unlimited access to every mode. No charge today, cancel anytime before day 3.',
           confirmText: 'Start Free Trial',
           cancelText: 'No thanks',
           success: (r) => { if (r.confirm) { this.plan = 'yearly'; this.buy() } else this.exit() }

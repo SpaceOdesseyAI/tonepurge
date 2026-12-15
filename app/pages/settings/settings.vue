@@ -28,8 +28,8 @@ export default {
   methods: {
     toggle(key, e) { this.settings[key] = e.detail.value; setSettings(this.settings) },
     openPaywall() { uni.navigateTo({ url: '/pages/paywall/paywall?from=Settings' }) },
-    open(url) { plus.runtime.openURL(url) },
-    manage() { plus.runtime.openURL('https://apps.apple.com/account/subscriptions') },
+    open(url) { if (typeof plus !== 'undefined') plus.runtime.openURL(url); else uni.setClipboardData({ data: url }) },
+    manage() { this.open('https://apps.apple.com/account/subscriptions') },
     async restore() {
       uni.showLoading({ title: 'Restoring…' })
       try {

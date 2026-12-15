@@ -1,6 +1,6 @@
 # SYNC — TonePurge 协作状态
 
-更新：2026-12-15（重启先行；uni-app 工程已写，待 ASO 回传占位替换）
+更新：2026-12-15（重启先行；uni-app 工程已写并完成独立代码检查修复，待 ASO 回传占位替换、猫哥真机验证）
 
 ## 状态：重启，先行开发（2026-12-15 用户决定，两个方向都做，TonePurge 第一、MeowWoof 第二）
 - 2026-12-14 下午因 ASO 同事反馈 speaker cleaner 拥挤、打词不好做而暂停；2026-12-15 ASO 同事判断宠物翻译方向不如 TonePurge：美区娱乐畅销榜前 100 无任何猫狗翻译产品，赚钱未被证明；而扬声器清洁头部在美区音乐畅销榜在榜（2026-12-15 查 Water Eject 第 47、Speaker Cleaner: Eject Water 第 74），赚钱已被证明。TonePurge 本地音频、无后端、无 AI 成本，执行更快，故重启先行。
@@ -26,3 +26,8 @@
 
 ## 验证标准
 上架 30 天主词进前三且日下载 >100，不过停掉转 antique identifier。
+
+## 代码检查结论（2026-12-15，独立检查，未真机验证）
+已修复：免费排水改为开始即消耗（防 59 秒停掉重开无限白嫖）；运行中禁止切模式/重复启动（防计时与历史错位、双计时器）；音频 onError 处理 + play 后重设音量；wav 循环端点 20ms 渐变去爆音；购买校验 productid；Pro 权益带本地到期（周 7 天/年 365 天/终身无限），恢复购买按 transactionDate+周期算到期，过期订阅不再永久解锁；付费墙删掉未实现的"到期提醒"宣称；购买防连点；plus 未定义时链接兜底。JS/Vue 脚本 node --check 与 JSON 校验全过。
+待猫哥真机：扬声器路由/静音开关/循环听感；appleiap API 表面（requestProduct/requestPayment/finishTransaction/restoreCompletedTransactions 及 transactionDate 字段名）与 HBuilderX 版本核对；tabBar 无图标显示；图标各尺寸生成。占位项未改（Bundle ID/appid/产品 ID/URL）。
+剩余风险：无后端收据校验，本地权益可被改机/重装影响，订阅续费靠恢复购买刷新到期；v1 可接受，量起来后考虑服务端校验。
