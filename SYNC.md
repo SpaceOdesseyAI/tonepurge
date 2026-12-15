@@ -1,13 +1,13 @@
 # SYNC — TonePurge 协作状态
 
-更新：2026-12-14 下午（项目暂停）
+更新：2026-12-15（项目重启，先行于 MeowWoof）
 
-## 状态：暂停
-- ASO 同事 2026-12-14 下午反馈：speaker cleaner 词下同类产品太多、太拥挤，ASO 打词不好做。用户决定先不在此方向耗时间，TonePurge 暂停开发，材料保留待命。
-- 下一步：请 ASO 同事按同一标准评估 antique identifier（点点 5463/30）、rock identifier（6188/49）、cat translator（6369/54）的前三可行性与成本，确认能打再立项开发，避免先做材料后发现打不动。
+## 状态：重启，先行开发（2026-12-15 用户决定，两个方向都做，TonePurge 第一、MeowWoof 第二）
+- 2026-12-14 下午因 ASO 同事反馈 speaker cleaner 拥挤、打词不好做而暂停；2026-12-15 ASO 同事判断宠物翻译方向不如 TonePurge：美区娱乐畅销榜前 100 无任何猫狗翻译产品，赚钱未被证明；而扬声器清洁头部在美区音乐畅销榜在榜（2026-12-15 查 Water Eject 第 47、Speaker Cleaner: Eject Water 第 74），赚钱已被证明。TonePurge 本地音频、无后端、无 AI 成本，执行更快，故重启先行。
+- 拥挤问题不回避：上线后 ASO 打 speaker cleaner 的排名效果实测，30 天止损（主词未进前三或日下载 <100 停掉）。
 
-## 已定（暂停前）
-- 方向 speaker cleaner，主词点点美区 6160/47；ASO 同事已确认可打（成本/维持细节待回传）。
+## 已定
+- 方向 speaker cleaner，主词点点美区 6160/47；拥挤度已知，上线实测排名效果，30 天止损。
 - 名称 TonePurge（App Store Connect 占名结果 + App ID 待 ASO 同事回传，占名前不建订阅 ID）。
 - 主分类 Music、副分类 Utilities（分类榜只按主分类计）。
 - 定价周 $4.99 / 年 $19.99（3 天试用）/ 终身 $34.99；不打价格战，premium 定位。
