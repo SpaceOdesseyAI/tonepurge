@@ -23,7 +23,7 @@
 | Tier 1 附带 | `tone`（TonePurge 驼峰拆词，标题首位）、`hz` | 标题 | 待查 | 自然收录，不单独打；`tone generator` 类组合靠词袋拼 |
 | Tier 2 副词 | `water eject`、`dust`、`sound test` | 副标题 `Water Eject, Dust & Sound Test` | 待查 | 高意图场景词，靠收录 + 主词权重带动；若点点热度意外高，14 天后评估是否分资源 |
 | Tier 2 组合 | `water eject` + `speaker`、`dust cleaner`（dust + cleaner 词袋拼）、`speaker test` | 标题/副标题词袋自动组合 | 待查 | 不占字符，苹果自动拼组合收录 |
-| Tier 3 长尾 | `frequency generator`、`muffled speaker`、`earpiece cleaner`、`volume boost`、`wet speaker fix`、`lint remove`、`stereo test`、`sweep`、`vibration`、`grill` | 关键词栏 `frequency,generator,vibration,muffled,grille,earpiece,volume,boost,fix,cleaning,wet,stereo,sweep,pro`（100/100，2026-12-15 按全字段索引原则填满） | 待查 | 精准意图、低量高转化；词表为草稿，ASO 同事按点点复核后定稿，改词后重跑字符数与重复词检查 |
+| Tier 3 长尾 | `frequency generator`、`muffled speaker`、`earpiece cleaner`、`volume boost`、`wet speaker fix`、`lint remove`、`stereo test`、`sweep`、`vibration`、`grill` | 关键词栏 `phone,iphone,smart,free,waves,remove,frequency,generator,volume,boost,fix,wet,muffled,earpiece,sweep`（100/100，2026-12-15 按头部产品高热覆盖词重排） | 待查 | 精准意图、低量高转化；词表为草稿，ASO 同事按点点复核后定稿，改词后重跑字符数与重复词检查 |
 
 注意：
 - 标题/副标题/关键词栏三者零重复词（草稿已脚本验证）；竞品品牌词（clear wave、sonicclear 等）一个不放（Guideline 2.3.7）。
@@ -32,9 +32,11 @@
 
 ### 待点点核实词表（2026-12-15，用户要求覆盖词尽量热度 >4605）
 
-已核实有热度的只有主词 `speaker cleaner` 6160/47。其余覆盖词热度全部未核实，禁止声称有热度；请 ASO 同事（或用户本人）在点点美区逐个查，>4605 保留并按热度排序决定打词优先级，=4605 的词从元数据里换掉：
+2026-12-15 用户在点点查头部产品（Clear Wave 等）覆盖的高热词（>4605）清单：`airpods romanov`（拼写待确认，疑似 remover）、`speaker cleaner`、`virus cleaner`、`clear`、`phone cleaner`、`cleaner for instagram`、`iphone speaker`、`remove`、`smart cleaner`、`speaker`、`free cleaner`、`cleartune`、`waves`、`frequency generator`、`claro`。
 
-`water eject`、`speaker test`、`sound test`、`dust cleaner`、`frequency generator`、`tone generator`、`volume boost`、`earpiece cleaner`、`muffled speaker`、`speaker fix`、`sonic speaker cleaner`、`stereo test`、`wet speaker`
+覆盖处理（2026-12-15 已落元数据）：speaker cleaner / speaker 在标题；phone、iphone、smart、free、waves、remove、frequency、generator 进关键词栏，词袋组合覆盖 phone cleaner、iphone speaker、smart cleaner、free cleaner、frequency generator；描述埋 smart speaker cleaner、free cleaner、remove water。不覆盖：airpods / instagram 是苹果与 Meta 商标、cleartune / claro 疑似品牌词，放进关键词栏有 Guideline 2.3.7 与商标风险；virus cleaner、cleaner for instagram 意图是杀毒/取关工具，与扬声器清洁无关，硬蹭有误导审核风险且转化差。clear 未单独占位（与 Clear Wave 品牌关联强），如 ASO 同事确认可安全使用再评估。
+
+仍待点点核实热度的自有副词：`water eject`、`speaker test`、`sound test`、`dust cleaner`、`tone generator`、`volume boost`、`earpiece cleaner`、`muffled speaker`、`speaker fix`、`sonic speaker cleaner`、`stereo test`、`wet speaker`。
 
 ## 2. 元数据锁定规则
 

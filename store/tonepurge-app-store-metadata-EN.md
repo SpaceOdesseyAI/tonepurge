@@ -23,7 +23,7 @@ Paste-ready store metadata for App Store Connect, structured like the final Note
 | App Name | `TonePurge: Speaker Cleaner Hz` | 29 / 30 |
 | Subtitle | `Water Eject, Dust & Sound Test` | 30 / 30 |
 | Promotional Text | `Speaker cleaner with precision-tuned water eject, dust and deep-clean modes, stereo sound test and guided safety volume. Annual plan or one-time lifetime — your choice.` | 168 / 170 |
-| Keywords (en-US) | `frequency,generator,vibration,muffled,grille,earpiece,volume,boost,fix,cleaning,wet,stereo,sweep,pro` | 100 / 100 |
+| Keywords (en-US) | `phone,iphone,smart,free,waves,remove,frequency,generator,volume,boost,fix,wet,muffled,earpiece,sweep` | 100 / 100 |
 
 Keyword rules Apple enforces (follow them or the words are wasted):
 - Keywords are indexed as a bag of words. A word repeated across name + subtitle + keyword field is indexed once. Verified for this draft: zero word overlap between name, subtitle and keyword field (name tokens `tonepurge/speaker/cleaner/hz`, subtitle `water/eject/dust/sound/test`, keyword field all distinct).
@@ -46,9 +46,9 @@ Keyword rules Apple enforces (follow them or the words are wasted):
 
 > You get what you pay for.
 > 
-> TonePurge is a precision speaker cleaner for iPhone — built like a tool, not a toy. When water, dust or pocket lint leaves your speaker muffled, this speaker cleaner guides you through purpose-built water eject, dust clean and deep clean modes, each tuned for a specific job instead of one generic tone.
+> TonePurge is a smart, precision speaker cleaner for iPhone — built like a tool, not a toy. When water, dust or pocket lint leaves your speaker muffled, this speaker cleaner guides you through purpose-built water eject, dust clean and deep clean modes, each tuned for a specific job instead of one generic tone.
 > 
-> Start free: your first complete water-eject session is on us, so you can hear the difference before you pay anything.
+> Start free: your first complete water-eject session is on us — a free cleaner session to remove water and hear the difference, so you can hear the difference before you pay anything.
 > 
 > CLEANING MODES
 > • Water Eject — guided 165 Hz water eject mode to help push water out of the speaker grille, with timer and haptic feedback
