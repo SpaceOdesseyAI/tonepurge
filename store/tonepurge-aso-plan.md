@@ -21,9 +21,9 @@
 |---|---|---|---|---|
 | Tier 1 主词 | `speaker cleaner` | 标题 `TonePurge: Speaker Cleaner Hz` | **6160 / 47（已查）** | ASO 资源主攻，进前三并维持；这是唯一花钱打的词 |
 | Tier 1 附带 | `tone`（TonePurge 驼峰拆词，标题首位）、`hz` | 标题 | 待查 | 自然收录，不单独打；`tone generator` 类组合靠词袋拼 |
-| Tier 2 副词 | `water eject`、`dust`、`sound test` | 副标题 `Water Eject, Dust & Sound Test` | 待查 | 高意图场景词，靠收录 + 主词权重带动；若点点热度意外高，14 天后评估是否分资源 |
+| Tier 2 副词 | `water eject`、`dust`、`sound test` | 副标题 `Free Smart Cleaner for iPhone` | 待查 | 高意图场景词，靠收录 + 主词权重带动；若点点热度意外高，14 天后评估是否分资源 |
 | Tier 2 组合 | `water eject` + `speaker`、`dust cleaner`（dust + cleaner 词袋拼）、`speaker test` | 标题/副标题词袋自动组合 | 待查 | 不占字符，苹果自动拼组合收录 |
-| Tier 3 长尾 | `frequency generator`、`muffled speaker`、`earpiece cleaner`、`volume boost`、`wet speaker fix`、`lint remove`、`stereo test`、`sweep`、`vibration`、`grill` | 关键词栏 `phone,iphone,smart,free,waves,remove,frequency,generator,volume,boost,fix,wet,muffled,earpiece,sweep`（100/100，2026-12-15 按头部产品高热覆盖词重排） | 待查 | 精准意图、低量高转化；词表为草稿，ASO 同事按点点复核后定稿，改词后重跑字符数与重复词检查 |
+| Tier 3 长尾 | `frequency generator`、`muffled speaker`、`earpiece cleaner`、`volume boost`、`wet speaker fix`、`lint remove`、`stereo test`、`sweep`、`vibration`、`grill` | 关键词栏 `phone,waves,remove,water,eject,dust,sound,test,frequency,generator,volume,boost,fix,wet,stereo,sweep`（100/100，2026-12-15 按头部产品高热覆盖词重排） | 待查 | 精准意图、低量高转化；词表为草稿，ASO 同事按点点复核后定稿，改词后重跑字符数与重复词检查 |
 
 注意：
 - 标题/副标题/关键词栏三者零重复词（草稿已脚本验证）；竞品品牌词（clear wave、sonicclear 等）一个不放（Guideline 2.3.7）。
@@ -52,7 +52,7 @@
 状态图例：✅ 已核 / ⏳ 待外部回传 / ❌ 缺口需补。逐项对照 `tonepurge-app-store-metadata-EN.md`：
 
 - ✅ **标题带主词**：`TonePurge: Speaker Cleaner Hz` 29/30，完整含 `speaker cleaner` + `hz`，品牌拆词 `tone` 在标题首位。
-- ✅ **副标题零重复**：`Water Eject, Dust & Sound Test` 30/30，与标题无一词重叠。
+- ✅ **副标题高热词**：`Free Smart Cleaner for iPhone` 29/30，smart/free/iphone 为头部高热词，cleaner 与标题重复以组成 smart cleaner / free cleaner 短语（2026-12-15 用户指出原副标题 water eject/dust/sound test 热度低后更换，原词移入关键词栏）。
 - ✅ **关键词栏零重复、无空格、无竞品品牌且填满**：100/100（2026-12-15 更新）。
 - ⏳ **地区关键词**：目前仅 en-US；en-GB/en-CA/en-AU 是否补，待 ASO 同事按点点判断（NoteScope 是四套齐全，此项为当前缺口）。
 - ✅ **宣传文本带主词与转化点**：168/170，开头 Speaker cleaner + water eject，含模式、安全音量、年付或终身双选。

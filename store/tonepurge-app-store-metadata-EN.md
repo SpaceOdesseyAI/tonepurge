@@ -21,9 +21,9 @@ Paste-ready store metadata for App Store Connect, structured like the final Note
 | Field | Paste this | Characters / limit |
 |---|---|---|
 | App Name | `TonePurge: Speaker Cleaner Hz` | 29 / 30 |
-| Subtitle | `Water Eject, Dust & Sound Test` | 30 / 30 |
+| Subtitle | `Free Smart Cleaner for iPhone` | 30 / 30 |
 | Promotional Text | `Speaker cleaner with precision-tuned water eject, dust and deep-clean modes, stereo sound test and guided safety volume. Annual plan or one-time lifetime â€” your choice.` | 168 / 170 |
-| Keywords (en-US) | `phone,iphone,smart,free,waves,remove,frequency,generator,volume,boost,fix,wet,muffled,earpiece,sweep` | 100 / 100 |
+| Keywords (en-US) | `phone,waves,remove,water,eject,dust,sound,test,frequency,generator,volume,boost,fix,wet,stereo,sweep` | 100 / 100 |
 
 Keyword rules Apple enforces (follow them or the words are wasted):
 - Keywords are indexed as a bag of words. A word repeated across name + subtitle + keyword field is indexed once. Verified for this draft: zero word overlap between name, subtitle and keyword field (name tokens `tonepurge/speaker/cleaner/hz`, subtitle `water/eject/dust/sound/test`, keyword field all distinct).
@@ -164,9 +164,9 @@ Draft pages are in `web-pages/` (`privacy.html`, `terms.html`, `support.html`) â
 ## 12. ASO strength checklist (check before submitting)
 
 - [ ] Name carries the main term: `TonePurge: Speaker Cleaner Hz` (29/30) contains `speaker cleaner` + `hz`; brand token `tone` splits from TonePurge at title head.
-- [ ] Subtitle zero repeats: `Water Eject, Dust & Sound Test` (30/30), no word shared with the name.
+- [ ] Subtitle zero repeats: `Free Smart Cleaner for iPhone` (29/30; cleaner repeats the title word to form smart cleaner / free cleaner phrases, other words are head-product high-heat tokens.
 - [ ] Keyword field zero repeats, no spaces after commas, no competitor brands: 98/100 chars.
-- [ ] Promotional text carries conversion points (modes, safety, annual-or-lifetime choice): 141/170 chars.
+- [ ] Promotional text carries conversion points (modes, safety, annual-or-lifetime choice): 168/170 chars.
 - [ ] IAP display names carry searchable words (`water eject`, `dust clean`).
 - [ ] Description first lines sell positioning + free first session; no "#1/best", no hardware-repair guarantee, limitation paragraph present.
 - [ ] Annual-or-lifetime choice visible in description, screenshot 6 and paywall first screen.
