@@ -22,8 +22,8 @@ Paste-ready store metadata for App Store Connect, structured like the final Note
 |---|---|---|
 | App Name | `TonePurge: Speaker Cleaner Hz` | 29 / 30 |
 | Subtitle | `Water Eject, Dust & Sound Test` | 30 / 30 |
-| Promotional Text | `Precision-tuned water eject, dust and deep-clean modes, stereo test and guided safety volume. Annual plan or one-time lifetime — your choice.` | 141 / 170 |
-| Keywords (en-US) | `frequency,generator,vibration,muffled,grill,earpiece,volume,boost,fix,remove,wet,lint,stereo,sweep` | 98 / 100 |
+| Promotional Text | `Speaker cleaner with precision-tuned water eject, dust and deep-clean modes, stereo sound test and guided safety volume. Annual plan or one-time lifetime — your choice.` | 168 / 170 |
+| Keywords (en-US) | `frequency,generator,vibration,muffled,grille,earpiece,volume,boost,fix,cleaning,wet,stereo,sweep,pro` | 100 / 100 |
 
 Keyword rules Apple enforces (follow them or the words are wasted):
 - Keywords are indexed as a bag of words. A word repeated across name + subtitle + keyword field is indexed once. Verified for this draft: zero word overlap between name, subtitle and keyword field (name tokens `tonepurge/speaker/cleaner/hz`, subtitle `water/eject/dust/sound/test`, keyword field all distinct).
@@ -42,20 +42,20 @@ Keyword rules Apple enforces (follow them or the words are wasted):
 | App price | Free (with in-app purchases) |
 | Availability | All territories unless the ASO colleague advises otherwise |
 
-## 3. Description (paste as-is, 1897 characters / 4,000 max)
+## 3. Description (paste as-is, 1993 characters / 4,000 max)
 
 > You get what you pay for.
 > 
-> TonePurge is a precision speaker-cleaning tool for iPhone — built like a tool, not a toy. When water, dust or pocket lint leaves your speaker muffled, TonePurge guides you through purpose-built cleaning modes, each tuned for a specific job instead of one generic tone.
+> TonePurge is a precision speaker cleaner for iPhone — built like a tool, not a toy. When water, dust or pocket lint leaves your speaker muffled, this speaker cleaner guides you through purpose-built water eject, dust clean and deep clean modes, each tuned for a specific job instead of one generic tone.
 > 
 > Start free: your first complete water-eject session is on us, so you can hear the difference before you pay anything.
 > 
 > CLEANING MODES
-> • Water Eject — guided 165 Hz mode to help push water out of the speaker, with timer and haptic feedback
+> • Water Eject — guided 165 Hz water eject mode to help push water out of the speaker grille, with timer and haptic feedback
 > • Dust Clean — targeted sweep for dust and lint buildup
 > • Deep Clean — extended frequency range for stubborn muffling
-> • Frequency Sweep — full-range sweep from 20 Hz to 20 kHz
-> • Stereo Test — check the left and right channels separately after cleaning
+> • Frequency Sweep — full-range frequency generator sweep from 20 Hz to 20 kHz
+> • Stereo Test — sound test to check the left and right speaker channels separately after cleaning
 > 
 > WHY TONEPURGE
 > • Precision-tuned frequencies, not random noise
