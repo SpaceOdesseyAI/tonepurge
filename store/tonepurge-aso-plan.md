@@ -23,12 +23,18 @@
 | Tier 1 附带 | `tone`（TonePurge 驼峰拆词，标题首位）、`hz` | 标题 | 待查 | 自然收录，不单独打；`tone generator` 类组合靠词袋拼 |
 | Tier 2 副词 | `water eject`、`dust`、`sound test` | 副标题 `Water Eject, Dust & Sound Test` | 待查 | 高意图场景词，靠收录 + 主词权重带动；若点点热度意外高，14 天后评估是否分资源 |
 | Tier 2 组合 | `water eject` + `speaker`、`dust cleaner`（dust + cleaner 词袋拼）、`speaker test` | 标题/副标题词袋自动组合 | 待查 | 不占字符，苹果自动拼组合收录 |
-| Tier 3 长尾 | `frequency generator`、`muffled speaker`、`earpiece cleaner`、`volume boost`、`wet speaker fix`、`lint remove`、`stereo test`、`sweep`、`vibration`、`grill` | 关键词栏草稿 `frequency,generator,vibration,muffled,grill,earpiece,volume,boost,fix,remove,wet,lint,stereo,sweep`（98/100） | 待查 | 精准意图、低量高转化；词表为草稿，ASO 同事按点点复核后定稿，改词后重跑字符数与重复词检查 |
+| Tier 3 长尾 | `frequency generator`、`muffled speaker`、`earpiece cleaner`、`volume boost`、`wet speaker fix`、`lint remove`、`stereo test`、`sweep`、`vibration`、`grill` | 关键词栏 `frequency,generator,vibration,muffled,grille,earpiece,volume,boost,fix,cleaning,wet,stereo,sweep,pro`（100/100，2026-12-15 按全字段索引原则填满） | 待查 | 精准意图、低量高转化；词表为草稿，ASO 同事按点点复核后定稿，改词后重跑字符数与重复词检查 |
 
 注意：
 - 标题/副标题/关键词栏三者零重复词（草稿已脚本验证）；竞品品牌词（clear wave、sonicclear 等）一个不放（Guideline 2.3.7）。
-- 关键词栏还剩 2 个字符未用满，定稿时由 ASO 同事补一个有热度的短词或确认留空（NoteScope 规则：空字符是浪费的排名位）。
+- 关键词栏已填满 100/100（2026-12-15）；若 ASO 同事点点复核后换词，须保持 100/100 并重跑零重复检查。
 - 目前只有 en-US 一套关键词。NoteScope 当时做了 en-GB/en-CA/en-AU 四套地区词；TonePurge 是否补地区词由 ASO 同事按点点判断（英语区排水/除尘需求同构，优先级低于主词打法），结论回填本文。
+
+### 待点点核实词表（2026-12-15，用户要求覆盖词尽量热度 >4605）
+
+已核实有热度的只有主词 `speaker cleaner` 6160/47。其余覆盖词热度全部未核实，禁止声称有热度；请 ASO 同事（或用户本人）在点点美区逐个查，>4605 保留并按热度排序决定打词优先级，=4605 的词从元数据里换掉：
+
+`water eject`、`speaker test`、`sound test`、`dust cleaner`、`frequency generator`、`tone generator`、`volume boost`、`earpiece cleaner`、`muffled speaker`、`speaker fix`、`sonic speaker cleaner`、`stereo test`、`wet speaker`
 
 ## 2. 元数据锁定规则
 
@@ -45,11 +51,10 @@
 
 - ✅ **标题带主词**：`TonePurge: Speaker Cleaner Hz` 29/30，完整含 `speaker cleaner` + `hz`，品牌拆词 `tone` 在标题首位。
 - ✅ **副标题零重复**：`Water Eject, Dust & Sound Test` 30/30，与标题无一词重叠。
-- ✅ **关键词栏零重复、无空格、无竞品品牌**：98/100，脚本验证三者零重叠。
-- ❌ **关键词栏未填满**：98/100，剩 2 字符，定稿时补满或确认留空。
+- ✅ **关键词栏零重复、无空格、无竞品品牌且填满**：100/100（2026-12-15 更新）。
 - ⏳ **地区关键词**：目前仅 en-US；en-GB/en-CA/en-AU 是否补，待 ASO 同事按点点判断（NoteScope 是四套齐全，此项为当前缺口）。
-- ✅ **宣传文本带转化点**：141/170，含模式、安全音量、年付或终身双选；宣传文本不影响排名，只管转化。
-- ✅ **IAP 显示名带可搜词**：含 `water eject`、`dust clean`（元数据第 7 节）。
+- ✅ **宣传文本带主词与转化点**：168/170，开头 Speaker cleaner + water eject，含模式、安全音量、年付或终身双选。
+- ✅ **IAP 显示名带可搜词且不超 30 字符**：年 Speaker Cleaner Pro Yearly、周 Water Eject Dust Pro Weekly、终身 Speaker Cleaner Lifetime，订阅组 Speaker Cleaner Pro（2026-12-15 修正，原稿 37 字符超限填不进去）。
 - ✅ **无竞品品牌词**：标题/副标题/关键词/IAP 名均无 clear wave、sonicclear 等。
 - ✅ **描述前三行卖定位**：premium 定位 + 首次排水免费；无 #1/best、无保证修复硬件、有限制说明段。
 - ✅ **年付或终身双选可见**：描述、截图 6、付费墙首屏三处都有。
@@ -102,7 +107,7 @@
 - [ ] TonePurge 占名结果（占不到则按 PurgeTone → GrilleTone 顺序换，并全量复查品牌名）
 - [ ] App ID、Bundle ID、SKU 确认
 - [ ] 主词打进前三的成本、周期与维持方式（决定 Day 0 打词节奏与预算）
-- [ ] 标题/副标题/关键词按点点复核结果：副词与长尾各词热度、关键词栏补满 100 字符的方案、是否补 en-GB/en-CA/en-AU 地区词
+- [ ] 标题/副标题/关键词按点点复核结果：下表各词热度（>4605 才算有热度，=4605 地板淘汰）、是否补 en-GB/en-CA/en-AU 地区词
 - [ ] 三档 IAP 创建结果与产品 ID（年 $19.99/3 天试用、周 $4.99、终身 $34.99 非消耗型），7 天挽留 offer 配置方式核实结论
 - [ ] 隐私/条款/支持三页部署 URL 与支持邮箱
 - [ ] 提审与上架时间点（打词 Day 0 以实际发布为准）
