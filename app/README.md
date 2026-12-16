@@ -9,7 +9,7 @@ HBuilderX 打开本目录（`app/`）即可打包。Vue 3 uni-app，本地音频
 | `com.yuchetech.tonepurge` | `manifest.json` ios.bundleIdentifier、`common/config.js` BUNDLE_ID | ASO 回传的 Bundle ID |
 | 产品 ID `tonepurge.pro.weekly2/yearly2/lifetime` | `common/config.js` | 已与 App Store Connect 创建结果逐字核对 |
 | 条款/隐私 URL `example.com/...` | `common/config.js` | 三页部署后的公开 URL |
-| 图标 | `static/icons/icon-*.png` + manifest icons | 已按 1024/180/120/87/80/60/58/40 正确尺寸配置 |
+| 图标 | `static/icon-1024.png` + `static/icons/iphone-*.png` | 已按 1024/180/120/87/80/60/58/40 正确尺寸配置 |
 
 ## Day-1 验证门（猫哥真机，先过再铺量）
 1. 165 Hz 排水：真机扬声器出声（不走听筒）、静音开关打开仍可听、循环无爆音/断点、音量渐强正常、停止立即静音。

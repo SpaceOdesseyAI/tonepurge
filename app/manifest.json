@@ -1,54 +1,60 @@
 {
-  "name": "TonePurge",
-  "appid": "__UNI__TONEPURGE_PLACEHOLDER",
-  "description": "Speaker cleaner: water eject, dust clean, frequency sweep and stereo test.",
-  "versionName": "1.0.0",
-  "versionCode": 100,
-  "transformPx": false,
-  "app-plus": {
-    "usingComponents": true,
-    "nvueStyleCompiler": "uni-app",
-    "compilerVersion": 3,
-    "splashscreen": {
-      "alwaysShowBeforeRender": true,
-      "waiting": true,
-      "autoclose": true,
-      "delay": 0
+    "name": "TonePurge",
+    "appid": "__UNI__A69F6DE",
+    "description": "Speaker cleaner: water eject, dust clean, frequency sweep and stereo test.",
+    "versionName": "1.0.0",
+    "versionCode": 111,
+    "transformPx": false,
+    "uniStatistics": {
+        "enable": false
     },
-    "modules": {
-      "Payment": {}
+    "app-plus": {
+        "usingComponents": true,
+        "nvueStyleCompiler": "uni-app",
+        "compilerVersion": 3,
+        "splashscreen": {
+            "alwaysShowBeforeRender": true,
+            "waiting": true,
+            "autoclose": true,
+            "delay": 0
+        },
+        "modules": {
+            "Payment": {}
+        },
+        "distribute": {
+            "ios": {
+                "bundleIdentifier": "com.yuchetech.tonepurge",
+                "dSYMs": false,
+                "idfa": false,
+                "privacyDescription": {},
+                "infoPlist": {
+                    "ITSAppUsesNonExemptEncryption": false
+                },
+                "capabilities": {
+                    "inAppPurchase": true
+                }
+            },
+            "sdkConfigs": {
+                "payment": {
+                    "appleiap": {}
+                }
+            },
+            "icons": {
+                "ios": {
+                    "appstore": "static/icon-1024.png",
+                    "iphone": {
+                        "app@2x": "static/icons/iphone-app-120.png",
+                        "app@3x": "static/icons/iphone-app-180.png",
+                        "spotlight@2x": "static/icons/iphone-spotlight-80.png",
+                        "spotlight@3x": "static/icons/iphone-spotlight-120.png",
+                        "settings@2x": "static/icons/iphone-settings-58.png",
+                        "settings@3x": "static/icons/iphone-settings-87.png",
+                        "notification@2x": "static/icons/iphone-notification-40.png",
+                        "notification@3x": "static/icons/iphone-notification-60.png"
+                    }
+                }
+            }
+        }
     },
-    "distribute": {
-      "ios": {
-        "bundleIdentifier": "com.yuchetech.tonepurge",
-        "dSYMs": false,
-        "idfa": false,
-        "privacyDescription": {},
-        "capabilities": {
-          "inAppPurchase": true
-        }
-      },
-      "sdkConfigs": {
-        "payment": {
-          "appleiap": {}
-        }
-      },
-      "icons": {
-        "ios": {
-          "appstore": "static/icons/icon-1024.png",
-          "iphone": {
-            "app@2x": "static/icons/icon-120.png",
-            "app@3x": "static/icons/icon-180.png",
-            "spotlight@2x": "static/icons/icon-80.png",
-            "spotlight@3x": "static/icons/icon-120.png",
-            "settings@2x": "static/icons/icon-58.png",
-            "settings@3x": "static/icons/icon-87.png",
-            "notification@2x": "static/icons/icon-40.png",
-            "notification@3x": "static/icons/icon-60.png"
-          }
-        }
-      }
-    }
-  },
-  "vueVersion": "3"
+    "vueVersion": "3"
 }
