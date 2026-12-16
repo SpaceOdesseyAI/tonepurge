@@ -107,11 +107,11 @@ Create only **after** the TonePurge name reservation succeeds. Product IDs use t
 | Field | Value |
 |---|---|
 | Subscription group display name | `TonePurge Pro` (13/30 chars; brand name, display names do not participate in indexing) |
-| Yearly product ID (suggested) | `tonepurge.pro.yearly` |
+| Yearly product ID (suggested) | `tonepurge.pro.yearly2` |
 | Yearly display name | `TonePurge Pro Yearly` (20/30 chars; IAP display names do NOT participate in search indexing; capped at 30 — the earlier 37-char draft would not fit) |
 | Yearly IAP description | `All speaker cleaner modes, yearly plan` (38/45 chars) |
 | Yearly price / trial | $19.99/year, 3-day free trial (Introductory Offer → Free Trial → 3 Days). Default selected on paywall, labelled Best Value (under $0.39/week; save 92% vs paying weekly: $259.48/year weekly vs $19.99) |
-| Weekly product ID (suggested) | `tonepurge.pro.weekly` |
+| Weekly product ID (suggested) | `tonepurge.pro.weekly2` |
 | Weekly display name | `TonePurge Pro Weekly` (20/30 chars) |
 | Weekly IAP description | `All speaker cleaner modes, weekly plan` (38/45 chars) |
 | Weekly price / trial | $4.99/week, no trial (anchor price) |

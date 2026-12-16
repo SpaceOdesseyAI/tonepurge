@@ -7,7 +7,7 @@ HBuilderX 打开本目录（`app/`）即可打包。Vue 3 uni-app，本地音频
 |---|---|---|
 | `__UNI__TONEPURGE_PLACEHOLDER` | `manifest.json` appid | HBuilderX 重新获取的 uni-app appid |
 | `com.yuchetech.tonepurge` | `manifest.json` ios.bundleIdentifier、`common/config.js` BUNDLE_ID | ASO 回传的 Bundle ID |
-| 产品 ID `tonepurge.pro.weekly/yearly/lifetime` | `common/config.js` | ASO 在 App Store Connect 实际创建的 ID（须逐字核对） |
+| 产品 ID `tonepurge.pro.weekly2/yearly/lifetime` | `common/config.js` | ASO 在 App Store Connect 实际创建的 ID（须逐字核对） |
 | 条款/隐私 URL `example.com/...` | `common/config.js` | 三页部署后的公开 URL |
 | 图标 `static/icon.png`（180px 预览图） | manifest icons | 猫哥按 `store/assets/icon-1024.png` 生成各尺寸 |
 
