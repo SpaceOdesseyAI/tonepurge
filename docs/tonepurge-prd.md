@@ -1,6 +1,6 @@
 # TonePurge PRD（2026-12-15，现行版）
 
-> 本文件为现行产品依据，取代旧 checklist 与 store-copy-draft 中的过期信息（SonicClear 旧名、暂停状态等）。原型 artifact 仍是 SonicClear 旧名 + 演示社会证明，仅作视觉参考，以本 PRD、元数据文件与 `app/` 代码为准。
+> 本文件为现行产品依据，取代旧 checklist 与 store-copy-draft 中的过期信息（SonicClear 旧名、暂停状态等）。原型已更新为 TonePurge、副标题/定价对齐、无假社会证明，仅作视觉参考，以本 PRD、元数据文件与 `app/` 代码为准。
 
 ## 1. 状态与定位
 - 2026-12-15 用户决定：TonePurge 与 MeowWoof 两个方向都做，**TonePurge 先行**（本地音频、无后端、无 AI 成本，执行最快；扬声器清洁头部在美区音乐畅销榜在榜，赚钱已被证明），MeowWoof 第二。
@@ -37,7 +37,7 @@
 
 ## 5. 分工与占位项
 - 用户：决策，已把占名转发话发给 ASO 同事。
-- ASO 同事：开发者后台建 Bundle ID、App Store Connect 占名（TonePurge，占不到备选 PurgeTone → GrilleTone）、建三档 IAP、部署隐私/条款/支持三页、上线打主词。**App ID 6847550234 / Bundle ID com.yuchetech.tonepurge 已建好并写进代码**；仍待 ASO 回传三档产品 ID 与隐私/条款/支持 URL 后替换占位。
+- ASO 同事：建三档 IAP（Bundle ID/App 已由用户建好）、部署隐私/条款/支持三页、上线打主词。**App ID 6847550234 / Bundle ID com.yuchetech.tonepurge 已建好并写进代码**；仍待 ASO 回传三档产品 ID 与隐私/条款/支持 URL 后替换占位。
 - Muse：uni-app 工程（`app/`）、元数据、材料。
 - 猫哥：HBuilderX 打包/签名/TestFlight/沙盒 IAP/真机验证（见 `app/README.md` Day-1 验证门）。
 

@@ -8,7 +8,7 @@
 
 ## 已定
 - 方向 speaker cleaner，主词点点美区 6160/47；拥挤度已知，上线实测排名效果，30 天止损。
-- 名称 TonePurge（App Store Connect 占名结果 + App ID 6847550234 待 ASO 同事回传，占名前不建订阅 ID）。
+- 名称 TonePurge: Speaker Cleaner Hz，App ID 6847550234、Bundle ID com.yuchetech.tonepurge 已由用户建好（2026-12-15）。
 - 主分类 Music、副分类 Utilities（分类榜只按主分类计）。
 - 定价周 $4.99（无试用，锚点）/ 年 $19.99（3 天试用，全功能不限次）/ 终身 $34.99；不打价格战，premium 定位。2026-12-15 用户确认先按现价与现试用结构跑数据，不改。元数据已按全字段索引原则重排（关键词 100/100、推广 168/170、描述埋 speaker cleaner 精确短语、IAP 显示名压到 30 字符内带主词）。
 - uni-app，Muse 写完整工程，猫哥打包/签名/TestFlight/真机，ASO 同事管后台/元数据/提审/打词。
@@ -21,7 +21,7 @@
 ## 待办（按负责方）
 - ASO 同事：占名结果/App ID/Bundle ID、标题关键词点点复核、三档 IAP 创建、三页部署 URL、提审打词。
 - 猫哥：打包排期、TestFlight、IAP 沙盒、真机音频验证、真机截图。
-- Muse：uni-app 工程已交付（`app/`，占位 Bundle ID/产品 ID/URL 待替换）；后续真机截图套版、数据表。PRD 已建 `docs/tonepurge-prd.md` 为现行依据；旧 checklist/store-copy-draft 已标注被取代；原型 artifact 仍是 SonicClear 旧名+演示社会证明，仅作视觉参考，以 PRD 和代码为准。
+- Muse：uni-app 工程已交付（`app/`，Bundle ID 已替换，产品 ID/URL 待 ASO 回传替换）；后续真机截图套版、数据表。PRD 已建 `docs/tonepurge-prd.md` 为现行依据；旧 checklist/store-copy-draft 已标注被取代；原型已更新为 TonePurge、无假社会证明，仅作视觉参考，以 PRD 和代码为准。
 - 用户：真机体验、发布时间拍板。
 
 ## 验证标准

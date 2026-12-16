@@ -21,7 +21,7 @@ Paste-ready store metadata for App Store Connect, structured like the final Note
 | Field | Paste this | Characters / limit |
 |---|---|---|
 | App Name | `TonePurge: Speaker Cleaner Hz` | 29 / 30 |
-| Subtitle | `Free Smart Cleaner for iPhone` | 30 / 30 |
+| Subtitle | `Free Smart Cleaner for iPhone` | 29 / 30 |
 | Promotional Text | `Free smart speaker cleaner for iPhone: remove water with precision waves, dust and deep-clean modes, stereo sound test. Annual plan or one-time lifetime — your choice.` | 167 / 170 |
 | Keywords (en-US) | `phone,waves,remove,water,eject,dust,sound,test,frequency,generator,volume,boost,fix,wet,stereo,sweep` | 100 / 100 |
 
@@ -108,7 +108,7 @@ Create only **after** the TonePurge name reservation succeeds. Product IDs use t
 |---|---|
 | Subscription group display name | `Speaker Cleaner Pro` (19/30 chars; group display names are indexed, so it carries the main term instead of the brand) |
 | Yearly product ID (suggested) | `tonepurge.pro.yearly` |
-| Yearly display name | `Speaker Cleaner Pro Yearly` (26/30 chars; IAP display names are indexed for search and capped at 30 — the earlier 37-char draft would not fit) |
+| Yearly display name | `Speaker Cleaner Pro Yearly` (26/30 chars; IAP display names do NOT participate in search indexing; capped at 30 — the earlier 37-char draft would not fit) |
 | Yearly IAP description | `All speaker cleaner modes, yearly plan` (38/45 chars) |
 | Yearly price / trial | $19.99/year, 3-day free trial (Introductory Offer → Free Trial → 3 Days). Default selected on paywall, labelled Best Value (under $0.39/week; save 92% vs paying weekly: $259.48/year weekly vs $19.99) |
 | Weekly product ID (suggested) | `tonepurge.pro.weekly` |
