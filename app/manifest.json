@@ -3,28 +3,49 @@
   "appid": "__UNI__TONEPURGE_PLACEHOLDER",
   "description": "Speaker cleaner: water eject, dust clean, frequency sweep and stereo test.",
   "versionName": "1.0.0",
-  "versionCode": "100",
+  "versionCode": 100,
   "transformPx": false,
   "app-plus": {
     "usingComponents": true,
     "nvueStyleCompiler": "uni-app",
     "compilerVersion": 3,
-    "splashscreen": { "alwaysShowBeforeRender": true, "waiting": true, "autoclose": true, "delay": 0 },
-    "modules": { "Payment": {} },
+    "splashscreen": {
+      "alwaysShowBeforeRender": true,
+      "waiting": true,
+      "autoclose": true,
+      "delay": 0
+    },
+    "modules": {
+      "Payment": {}
+    },
     "distribute": {
       "ios": {
         "bundleIdentifier": "com.yuchetech.tonepurge",
         "dSYMs": false,
         "idfa": false,
-        "privacyDescription": {}
+        "privacyDescription": {},
+        "capabilities": {
+          "inAppPurchase": true
+        }
       },
       "sdkConfigs": {
-        "payment": { "appleiap": {} }
+        "payment": {
+          "appleiap": {}
+        }
       },
       "icons": {
         "ios": {
-          "appstore": "static/icon.png",
-          "iphone": { "app@2x": "static/icon.png", "app@3x": "static/icon.png", "spotlight@2x": "static/icon.png", "spotlight@3x": "static/icon.png", "settings@2x": "static/icon.png", "settings@3x": "static/icon.png", "notification@2x": "static/icon.png", "notification@3x": "static/icon.png" }
+          "appstore": "static/icons/icon-1024.png",
+          "iphone": {
+            "app@2x": "static/icons/icon-120.png",
+            "app@3x": "static/icons/icon-180.png",
+            "spotlight@2x": "static/icons/icon-80.png",
+            "spotlight@3x": "static/icons/icon-120.png",
+            "settings@2x": "static/icons/icon-58.png",
+            "settings@3x": "static/icons/icon-87.png",
+            "notification@2x": "static/icons/icon-40.png",
+            "notification@3x": "static/icons/icon-60.png"
+          }
         }
       }
     }

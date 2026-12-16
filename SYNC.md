@@ -42,4 +42,9 @@
 - 已修复：购买设置 `manualFinishTransaction: true`，校验并写入权益后才 finish；恢复只 finish 已成功处理的已知交易，未知/无效交易保留重试。
 - 已修复：恢复区分 owned/none/error；none 不把未过期本地权益当作已撤销，只清已过期订阅标记；error 保留权益。自动恢复防并发、6 小时节流，到期跨越后允许刷新；年付试用资格不符时，第 3 天后恢复可延长为年付权益。
 - 已修复：价格只用 Apple `requestProduct` 返回值并按 `pricelocal` 本地化；三档价格未全部加载时禁止结账，可点击重试。控制台输出 `[TonePurge IAP]` 商品与交易摘要（不输出票据），供猫哥沙盒核对字段。
-- 仍阻断提审：Terms/Privacy/Support 三页尚未部署回传公开 URL，`app/common/config.js` 仍为 example.com 占位；拿到 URL 后必须替换代码并同步 App Store Connect。uni-app appid 与图标尺寸仍待猫哥处理。
+- 仍阻断提审：Terms/Privacy/Support 三页尚未部署回传公开 URL，`app/common/config.js` 仍为 example.com 占位；拿到 URL 后必须替换代码并同步 App Store Connect。uni-app appid 仍待猫哥在 HBuilderX 重新获取真实 DCloud appid。
+
+## 2026-12-16 打包问题排查
+- 猫哥反馈“包有问题，运行不起来”，但尚未回传具体报错/阶段。Muse 复查 `app/`：JS/Vue/JSON 静态检查通过，并用 uni-app Vue3 编译器完成 app-ios 构建，业务代码本身可编译。
+- 已修复打包配置问题：manifest 所有 iOS 图标槽位原先都指向同一张 180px 图，现已生成并配置 1024/180/120/87/80/60/58/40 正确尺寸；`versionCode` 由字符串改为数字 100；补 iOS `inAppPurchase` capability；补标准 `index.html`。
+- 当前最明确的打包阻断仍是 DCloud appid 占位：`__UNI__TONEPURGE_PLACEHOLDER` 未在 DCloud 登记，猫哥必须在 HBuilderX manifest 基础配置中登录 DCloud 后“重新获取”真实 appid，再云打包/制作自定义基座。若换 appid 后仍失败，必须回传失败阶段、HBuilderX 版本、运行方式、完整报错/日志及证书描述文件与 Bundle ID 匹配情况，不能只报“运行不起来”。
