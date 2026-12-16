@@ -61,7 +61,9 @@ export async function restore() {
       ;(res || []).forEach(t => {
         const plan = Object.keys(PRODUCT_IDS).find(k => PRODUCT_IDS[k] === t.productid)
         if (!plan) return
-        const ts = t.transactionDate ? new Date(t.transactionDate).getTime() : Date.now()
+        const ts = t.transactionDate ? new Date(t.transactionDate).getTime() : NaN
+        // Missing/invalid date: never treat an old subscription as new. Lifetime needs no date.
+        if (plan !== 'lifetime' && !isFinite(ts)) return
         const exp = plan === 'lifetime' ? Infinity : ts + (plan === 'yearly' ? (Date.now() - ts <= 3 * 86400000 ? 3 : 365) : 7) * 86400000
         if (!best || exp > best.exp) best = { plan, ts, exp }
       })
