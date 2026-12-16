@@ -1,4 +1,4 @@
-# TonePurge 待办清单（按顺序，2026-12-15）
+# TonePurge 待办清单（按顺序，2026-12-15；2026-12-16 更新：后台与三档内购已建，ID yearly2/weekly2/lifetime 已同步代码）
 
 ## 已完成
 - [x] 元数据全字段高热词分布（标题/副标题/推广文本/关键词栏100/描述/截图文案）
@@ -6,11 +6,11 @@
 - [x] 用户已把转发话发给 ASO 同事
 
 ## 1. ASO 同事（现在，卡点）
-- [ ] 开发者后台建 Bundle ID
-- [ ] App Store Connect 建 App 占名 TonePurge: Speaker Cleaner Hz（占不到立刻报告，备选 PurgeTone、GrilleTone）
-- [ ] 回传 App ID、Bundle ID
-- [ ] 建三档内购：周 $4.99 无试用 / 年 $19.99 三天试用 / 终身 $34.99 一次性，回传产品 ID
-- [ ] 照 store 元数据文件填副标题、推广文本、关键词栏、描述、分类 Music 主 Utilities 副，不改词
+- [x] 开发者后台建 Bundle ID
+- [x] App Store Connect 建 App 占名 TonePurge: Speaker Cleaner Hz（占不到立刻报告，备选 PurgeTone、GrilleTone）
+- [x] 回传 App ID、Bundle ID
+- [x] 建三档内购：周 $4.99 无试用 / 年 $19.99 三天试用 / 终身 $34.99 一次性，回传产品 ID
+- [ ] 照 store 元数据文件填推广文本、关键词栏、描述（副标题/分类已填），不改词；年龄分级 4+
 - [ ] 部署隐私/条款/支持三页，回传 URL
 
 ## 2. 猫哥（现在可并行，不等 ID）
@@ -19,8 +19,8 @@
 - [ ] 问题清单回传 Muse
 
 ## 3. Muse（ASO 回传后立刻）
-- [ ] 替换工程占位：Bundle ID、appid、产品 ID、条款隐私 URL
-- [ ] 推送更新，通知猫哥拉最新代码
+- [x] 替换工程占位：Bundle ID、appid、产品 ID、条款隐私 URL
+- [x] 推送更新，通知猫哥拉最新代码
 
 ## 4. 猫哥（拿到更新代码后）
 - [ ] 沙盒内购：三档价格拉取、各买一次、恢复购买（含 transactionDate 字段核对）
