@@ -20,10 +20,10 @@
 </template>
 <script>
 import { isPro, getSettings, setSettings } from '../../common/store.js'
-import { restore } from '../../common/iap.js'
+import { restoreDetailed } from '../../common/iap.js'
 import { TERMS_URL, PRIVACY_URL } from '../../common/config.js'
 export default {
-  data() { return { pro: false, settings: getSettings(), terms: TERMS_URL, privacy: PRIVACY_URL } },
+  data() { return { pro: false, restoring: false, settings: getSettings(), terms: TERMS_URL, privacy: PRIVACY_URL } },
   onShow() { this.pro = isPro() },
   methods: {
     toggle(key, e) { this.settings[key] = e.detail.value; setSettings(this.settings) },
@@ -31,12 +31,15 @@ export default {
     open(url) { if (typeof plus !== 'undefined') plus.runtime.openURL(url); else uni.setClipboardData({ data: url }) },
     manage() { this.open('https://apps.apple.com/account/subscriptions') },
     async restore() {
+      if (this.restoring) return
+      this.restoring = true
       uni.showLoading({ title: 'Restoring…' })
       try {
-        const owned = await restore(); this.pro = isPro()
-        uni.showToast({ title: owned ? 'Pro restored' : 'No purchase found', icon: 'none' })
+        const result = await restoreDetailed(); this.pro = isPro()
+        uni.showToast({ title: result.owned ? 'Pro restored' : 'No purchase found for this Apple ID', icon: 'none' })
       } catch (e) { uni.showToast({ title: 'Restore failed', icon: 'none' }) }
       uni.hideLoading()
+      this.restoring = false
     }
   }
 }

@@ -1,6 +1,6 @@
 # SYNC — TonePurge 协作状态
 
-更新：2026-12-15（重启先行；uni-app 工程已写并完成独立代码检查修复，待 ASO 回传占位替换、猫哥真机验证）
+更新：2026-12-16（IAP P0/P1 审计修复已完成；Terms/Privacy/Support 公开 URL 仍待部署回传，猫哥待真机沙盒验证）
 
 ## 状态：重启，先行开发（2026-12-15 用户决定，两个方向都做，TonePurge 第一、MeowWoof 第二）
 - 2026-12-14 下午因 ASO 同事反馈 speaker cleaner 拥挤、打词不好做而暂停；2026-12-15 ASO 同事判断宠物翻译方向不如 TonePurge：美区娱乐畅销榜前 100 无任何猫狗翻译产品，赚钱未被证明；而扬声器清洁头部在美区音乐畅销榜在榜（2026-12-15 查 Water Eject 第 47、Speaker Cleaner: Eject Water 第 74），赚钱已被证明。TonePurge 本地音频、无后端、无 AI 成本，执行更快，故重启先行。
@@ -36,3 +36,10 @@
 - 用户本人已建 Bundle ID com.yuchetech.tonepurge 与 App（Apple ID 6847550234），名称已改 TonePurge: Speaker Cleaner Hz、副标题 Free Smart Cleaner for iPhone、类别 Music 主 Utilities 副。
 - 明天：ASO 同事继续填元数据、建三档内购回传产品 ID、部署隐私/条款/支持 URL；猫哥真机测音频 A 组。用户先休息。
 - 2026-12-16 内购三档已建好（准备提交，未提交审核）：yearly2 自动续订 $19.99/年 3天试用、weekly2 自动续订 $4.99/周无试用、lifetime 非消耗 $34.99；家人共享三档全关。原 yearly 建成非消耗型、原 weekly 家人共享误开，均已删除作废，代码 ID 已同步 yearly2/weekly2。
+
+## 2026-12-16 IAP P0/P1 审计修复
+- 已修复：购买/恢复按 uni-app Transaction 结构读取 `payment.productid`，商品不匹配、未知商品、缺交易 ID/票据、订阅缺有效交易日期时 fail-closed 且不 finish。
+- 已修复：购买设置 `manualFinishTransaction: true`，校验并写入权益后才 finish；恢复只 finish 已成功处理的已知交易，未知/无效交易保留重试。
+- 已修复：恢复区分 owned/none/error；none 不把未过期本地权益当作已撤销，只清已过期订阅标记；error 保留权益。自动恢复防并发、6 小时节流，到期跨越后允许刷新；年付试用资格不符时，第 3 天后恢复可延长为年付权益。
+- 已修复：价格只用 Apple `requestProduct` 返回值并按 `pricelocal` 本地化；三档价格未全部加载时禁止结账，可点击重试。控制台输出 `[TonePurge IAP]` 商品与交易摘要（不输出票据），供猫哥沙盒核对字段。
+- 仍阻断提审：Terms/Privacy/Support 三页尚未部署回传公开 URL，`app/common/config.js` 仍为 example.com 占位；拿到 URL 后必须替换代码并同步 App Store Connect。uni-app appid 与图标尺寸仍待猫哥处理。

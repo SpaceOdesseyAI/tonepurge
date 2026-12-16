@@ -1,10 +1,9 @@
 <script>
 import { stopTone } from './common/audio.js'
-import { isPro } from './common/store.js'
-import { restore } from './common/iap.js'
+import { restoreAuto } from './common/iap.js'
 export default {
   onHide() { stopTone() },
-  onShow() { if (!isPro() && uni.getStorageSync('tp_pro')) restore().catch(() => {}) },
+  onShow() { restoreAuto() },
   onLaunch() {
     if (!uni.getStorageSync('onboarded')) {
       setTimeout(() => uni.navigateTo({ url: '/pages/onboarding/onboarding' }), 50)

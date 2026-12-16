@@ -7,13 +7,13 @@ HBuilderX 打开本目录（`app/`）即可打包。Vue 3 uni-app，本地音频
 |---|---|---|
 | `__UNI__TONEPURGE_PLACEHOLDER` | `manifest.json` appid | HBuilderX 重新获取的 uni-app appid |
 | `com.yuchetech.tonepurge` | `manifest.json` ios.bundleIdentifier、`common/config.js` BUNDLE_ID | ASO 回传的 Bundle ID |
-| 产品 ID `tonepurge.pro.weekly2/yearly/lifetime` | `common/config.js` | ASO 在 App Store Connect 实际创建的 ID（须逐字核对） |
+| 产品 ID `tonepurge.pro.weekly2/yearly2/lifetime` | `common/config.js` | 已与 App Store Connect 创建结果逐字核对 |
 | 条款/隐私 URL `example.com/...` | `common/config.js` | 三页部署后的公开 URL |
 | 图标 `static/icon.png`（180px 预览图） | manifest icons | 猫哥按 `store/assets/icon-1024.png` 生成各尺寸 |
 
 ## Day-1 验证门（猫哥真机，先过再铺量）
 1. 165 Hz 排水：真机扬声器出声（不走听筒）、静音开关打开仍可听、循环无爆音/断点、音量渐强正常、停止立即静音。
-2. 沙盒 IAP：`requestProduct` 拉到周/年/终身三档真实价格；年付试用、周付、终身各买一次成功解锁；恢复购买可用（核对 restore 返回的 transactionDate 字段名，代码据此算权益到期）；交易 finish 后不重复弹窗。
+2. 沙盒 IAP：`requestProduct` 拉到周/年/终身三档真实本地化价格，三档未齐时付费墙禁止结账；年付试用、周付、终身各买一次成功解锁；恢复购买可用。控制台 `[TonePurge IAP]` 摘要须回传核对：商品 ID 是否在 `payment.productid`、`transactionState` 实际值、`transactionDate` 原始格式与时区、交易 ID/票据是否存在；交易 finish 后不重复弹窗，未知/无效交易不得被 finish。
 3. 若音频路由失败：备选 UTS AVAudioEngine 插件（本地 Xcode），排期 +1 天，先回报再动手。
 
 ## 打包清单（猫哥）

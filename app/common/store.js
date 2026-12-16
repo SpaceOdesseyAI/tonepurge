@@ -14,6 +14,18 @@ export const setPro = (v, plan, fromTs, grantDays) => {
   if (plan === 'lifetime') uni.setStorageSync(K.proExpiry, '')
   else if (PERIOD_DAYS[plan]) { const cur = Number(uni.getStorageSync(K.proExpiry) || 0); const next = (fromTs || Date.now()) + (grantDays || PERIOD_DAYS[plan]) * 86400000; uni.setStorageSync(K.proExpiry, Math.max(cur, next)) }
 }
+export const getProState = () => ({
+  hasProMarker: !!uni.getStorageSync(K.pro),
+  plan: uni.getStorageSync(K.proPlan) || '',
+  expiry: Number(uni.getStorageSync(K.proExpiry) || 0)
+})
+export const clearExpiredPro = () => {
+  const state = getProState()
+  if (!state.hasProMarker || state.plan === 'lifetime') return false
+  if (state.expiry > Date.now()) return false
+  setPro(false)
+  return true
+}
 export const freeUsed = () => !!uni.getStorageSync(K.free)
 export const markFreeUsed = () => uni.setStorageSync(K.free, 1)
 export const resetFree = () => uni.setStorageSync(K.free, '')

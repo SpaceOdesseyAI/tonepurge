@@ -21,12 +21,12 @@
     </view>
 
     <view class="plan yearly" :class="{ sel: plan === 'yearly' }" @click="plan = 'yearly'">
-      <text class="badge">BEST VALUE · SAVE 92%</text>
+      <text class="badge">BEST VALUE</text>
       <view class="plan-main">
         <text class="plan-name">Yearly</text>
         <text class="plan-price">{{ prices.yearly }}<text class="per">/year</text></text>
       </view>
-      <text class="plan-note">3-day free trial · under $0.39/week · unlimited use</text>
+      <text class="plan-note">3-day free trial · unlimited use</text>
     </view>
     <view class="plan" :class="{ sel: plan === 'lifetime' }" @click="plan = 'lifetime'">
       <view class="plan-main">
@@ -47,8 +47,14 @@
     <text class="muted cta-note">{{ ctaNote }}</text>
 
     <view class="legal">
-      <text class="legal-t">
+      <text class="legal-t" v-if="productsReady">
         Yearly plan includes a 3-day free trial, then {{ prices.yearly }}/year. Weekly plan is {{ prices.weekly }}/week with no trial.
+        Subscriptions auto-renew unless cancelled at least 24 hours before the trial or current period ends.
+        Manage or cancel anytime in iPhone Settings &gt; your name &gt; Subscriptions. Payment is charged to your Apple ID.
+        Lifetime is a one-time purchase, not a subscription.
+      </text>
+      <text class="legal-t" v-else>
+        Prices are loaded from the App Store before purchase. Yearly includes a 3-day free trial.
         Subscriptions auto-renew unless cancelled at least 24 hours before the trial or current period ends.
         Manage or cancel anytime in iPhone Settings &gt; your name &gt; Subscriptions. Payment is charged to your Apple ID.
         Lifetime is a one-time purchase, not a subscription.
@@ -62,13 +68,13 @@
   </view>
 </template>
 <script>
-import { loadPrices, purchase, restore } from '../../common/iap.js'
-import { FALLBACK_PRICES, TERMS_URL, PRIVACY_URL } from '../../common/config.js'
+import { loadProducts, purchase, restoreDetailed } from '../../common/iap.js'
+import { TERMS_URL, PRIVACY_URL } from '../../common/config.js'
 import { paywallSeen, markPaywallSeen } from '../../common/store.js'
 export default {
   data() {
     return {
-      plan: 'yearly', busy: false, prices: { ...FALLBACK_PRICES }, from: '', terms: TERMS_URL, privacy: PRIVACY_URL,
+      plan: 'yearly', busy: false, productsReady: false, productsLoading: true, prices: { weekly: '—', yearly: '—', lifetime: '—' }, from: '', terms: TERMS_URL, privacy: PRIVACY_URL,
       rows: [
         { label: 'Water Eject (165 Hz)', free: true },
         { label: 'Dust Clean mode', free: false },
@@ -86,11 +92,14 @@ export default {
       return 'Clean like a pro, every time.'
     },
     ctaText() {
+      if (this.productsLoading) return 'Loading App Store prices…'
+      if (!this.productsReady) return 'Prices unavailable — tap to retry'
       if (this.plan === 'yearly') return 'Start 3-Day Free Trial'
       if (this.plan === 'lifetime') return `Get Lifetime — ${this.prices.lifetime}`
       return `Subscribe — ${this.prices.weekly}/week`
     },
     ctaNote() {
+      if (!this.productsReady) return 'Checkout opens only after Apple returns all three prices.'
       if (this.plan === 'yearly') return 'No charge today. Cancel anytime before day 3.'
       if (this.plan === 'lifetime') return 'Pay once, yours forever. No auto-renewal.'
       return 'Auto-renews weekly. Cancel anytime in Settings.'
@@ -98,21 +107,37 @@ export default {
   },
   async onLoad(q) {
     this.from = decodeURIComponent(q.from || '')
-    this.prices = await loadPrices()
+    await this.refreshProducts()
   },
   methods: {
+    async refreshProducts() {
+      this.productsLoading = true
+      try {
+        const result = await loadProducts()
+        this.prices = result.prices
+        this.productsReady = result.ready
+        return result.ready
+      } finally {
+        this.productsLoading = false
+      }
+    },
     async buy() {
       if (this.busy) return
       this.busy = true
-      uni.showLoading({ title: 'Processing…' })
       try {
+        if (!this.productsReady && !(await this.refreshProducts())) {
+          uni.showToast({ title: 'App Store prices unavailable', icon: 'none' })
+          return
+        }
+        uni.showLoading({ title: 'Processing…' })
         await purchase(this.plan)
         uni.hideLoading()
         uni.showToast({ title: 'Welcome to Pro', icon: 'success' })
         setTimeout(() => this.exit(), 600)
       } catch (e) {
         uni.hideLoading()
-        if (!(e && e.errMsg && /cancel/i.test(e.errMsg))) uni.showToast({ title: 'Purchase failed', icon: 'none' })
+        if (e && e.code) uni.showToast({ title: 'Verification failed — use Restore', icon: 'none' })
+        else if (!(e && e.errMsg && /cancel/i.test(e.errMsg))) uni.showToast({ title: 'Purchase failed', icon: 'none' })
       } finally { this.busy = false }
     },
     async restore() {
@@ -120,10 +145,10 @@ export default {
       this.busy = true
       uni.showLoading({ title: 'Restoring…' })
       try {
-        const owned = await restore()
+        const result = await restoreDetailed()
         uni.hideLoading()
-        if (owned) { uni.showToast({ title: 'Pro restored', icon: 'success' }); setTimeout(() => this.exit(), 600) }
-        else uni.showToast({ title: 'No purchase found', icon: 'none' })
+        if (result.owned) { uni.showToast({ title: 'Pro restored', icon: 'success' }); setTimeout(() => this.exit(), 600) }
+        else uni.showToast({ title: 'No purchase found for this Apple ID', icon: 'none' })
       } catch (e) { uni.hideLoading(); uni.showToast({ title: 'Restore failed', icon: 'none' }) } finally { this.busy = false }
     },
     open(url) { if (typeof plus !== 'undefined') plus.runtime.openURL(url); else uni.setClipboardData({ data: url }) },

@@ -5,8 +5,8 @@ export const PRODUCT_IDS = {
   yearly: 'tonepurge.pro.yearly2',
   lifetime: 'tonepurge.pro.lifetime'
 }
-// Fallback display prices (store prices from requestProduct override these).
-export const FALLBACK_PRICES = { weekly: '$4.99', yearly: '$19.99', lifetime: '$34.99' }
+// Display prices must come from Apple requestProduct so currency and region
+// always match the actual checkout. Do not add hard-coded fallback prices.
 // TODO: replace with deployed public URLs (repo web-pages/).
 export const TERMS_URL = 'https://example.com/tonepurge/terms'
 export const PRIVACY_URL = 'https://example.com/tonepurge/privacy'
