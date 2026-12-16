@@ -37,7 +37,7 @@
 
 ## 5. 分工与占位项
 - 用户：决策，已把占名转发话发给 ASO 同事。
-- ASO 同事：开发者后台建 Bundle ID、App Store Connect 占名（TonePurge，占不到备选 PurgeTone → GrilleTone）、建三档 IAP、部署隐私/条款/支持三页、上线打主词。**App ID / Bundle ID 待回传**，代码中为占位（`com.yuchetech.tonepurge`、`__UNI__TONEPURGE_PLACEHOLDER`、条款/隐私 URL 占位），回传后替换。
+- ASO 同事：开发者后台建 Bundle ID、App Store Connect 占名（TonePurge，占不到备选 PurgeTone → GrilleTone）、建三档 IAP、部署隐私/条款/支持三页、上线打主词。**App ID 6847550234 / Bundle ID com.yuchetech.tonepurge 已建好并写进代码**；仍待 ASO 回传三档产品 ID 与隐私/条款/支持 URL 后替换占位。
 - Muse：uni-app 工程（`app/`）、元数据、材料。
 - 猫哥：HBuilderX 打包/签名/TestFlight/沙盒 IAP/真机验证（见 `app/README.md` Day-1 验证门）。
 

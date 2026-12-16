@@ -2,13 +2,13 @@
 
 Paste-ready store metadata for App Store Connect, structured like the final NoteScope handover pack. The ASO colleague fills App Store Connect from this file; Chinese explanations and the materials checklist live in `tonepurge-listing-pack-ZH.md`.
 
-> **Status (2026-12-14):** ASO colleague has confirmed the `speaker cleaner` keyword is fine to target (Diandian US search index 6160 / popularity 47). **App name reservation result and App ID have NOT come back yet** — every `[TO FILL]` below stays a placeholder until then. Do not create subscription IDs before the name `TonePurge` is successfully reserved. If reservation fails, fall back in order: PurgeTone, then GrilleTone, and re-check this whole file for the brand name before pasting anything.
+> **Status (2026-12-16):** App created by owner: Apple ID 6847550234, Bundle ID com.yuchetech.tonepurge, name/subtitle/categories (Music primary, Utilities secondary) set. ASO colleague continues: age rating, three IAPs, metadata fill, web-page URLs. Yearly trial is 3 days only; retention offer reaffirms 3 days, never promise 7 days.
 
 ## 0. Placeholders to fill first
 
 | Field | Value |
 |---|---|
-| App ID | `[TO FILL — from ASO colleague after reservation]` |
+| App ID | 6847550234 |
 | Bundle ID | `com.yuchetech.tonepurge` |
 | SKU | `tonepurge-ios-001` (suggested) |
 | Privacy Policy URL | `[TO FILL — deploy web-pages/privacy.html to a public URL]` |
@@ -119,7 +119,7 @@ Create only **after** the TonePurge name reservation succeeds. Product IDs use t
 | Lifetime display name | `Speaker Cleaner Lifetime` (24/30 chars) |
 | Lifetime IAP description | `All modes forever, one-time payment` (35/45 chars) |
 | Lifetime price / type | $34.99 one-time purchase, **non-consumable, NOT in the subscription group**, no subscription. Visible on the paywall first screen |
-| Exit / retention offer | Closing the paywall once may show an offer extending the trial to 7 days. `[VERIFY before submission: confirm with 猫哥/ASO colleague how this is configured in App Store Connect (introductory/promotional offer mechanics and eligibility) so the in-app copy matches what Apple actually grants. Do not promise a 7-day trial the store configuration cannot deliver.]` |
+| Exit / retention offer | Closing the paywall once shows a retention offer reaffirming the 3-day yearly trial. Do not promise a 7-day trial. |
 | Free allowance | One complete Water Eject session free, no trial/purchase required; Dust Clean, Deep Clean, Frequency Sweep, Stereo Test and history are Pro |
 | Auto-renew | Yes for weekly/yearly. Copy states: cancel at least 24 hours before trial/period end; manage in iPhone Settings > Subscriptions; refunds handled by Apple |
 
@@ -135,7 +135,7 @@ Draft pages are in `web-pages/` (`privacy.html`, `terms.html`, `support.html`) �
 > 
 > How to test the free flow: on first launch, complete the short onboarding (choose your speaker problem), then tap the large cleaning button on the home screen to run one complete Water Eject session (165 Hz) free of charge — no purchase or trial is required for this session. Please test on a real device with the volume up; the tone is intentionally audible. Use the on-screen Stop control at any time.
 > 
-> Paywall: after the free session, or when tapping a Pro mode (Dust Clean, Deep Clean, Frequency Sweep, Stereo Test), the paywall appears. It shows all three options on the first screen: Yearly $19.99 with a 3-day free trial (default, Best Value), Weekly $4.99, and Lifetime $34.99 as a one-time purchase with no subscription. Trial terms, auto-renewal and cancellation (iPhone Settings > Subscriptions, at least 24 hours before trial end) are stated on the paywall before purchase. The paywall can be closed with the clearly visible close (×) button in the top corner; closing once may show a single retention offer extending the trial to 7 days, which can also be declined/closed to return to the free app. Restore Purchases is available on the paywall and in Settings. Terms of Use and Privacy Policy links are on the paywall and in Settings.
+> Paywall: after the free session, or when tapping a Pro mode (Dust Clean, Deep Clean, Frequency Sweep, Stereo Test), the paywall appears. It shows all three options on the first screen: Yearly $19.99 with a 3-day free trial (default, Best Value), Weekly $4.99, and Lifetime $34.99 as a one-time purchase with no subscription. Trial terms, auto-renewal and cancellation (iPhone Settings > Subscriptions, at least 24 hours before trial end) are stated on the paywall before purchase. The paywall can be closed with the clearly visible close (×) button in the top corner; closing once shows a single retention offer reaffirming the 3-day trial, which can also be declined/closed to return to the free app. Restore Purchases is available on the paywall and in Settings. Terms of Use and Privacy Policy links are on the paywall and in Settings.
 > 
 > No demo account is needed. Subscriptions are auto-renewing; the lifetime option is a one-time non-consumable purchase.
 
@@ -146,7 +146,7 @@ Draft pages are in `web-pages/` (`privacy.html`, `terms.html`, `support.html`) �
 - [ ] Primary category Music, secondary Utilities; age rating questionnaire answered (expected 4+)
 - [ ] Title/subtitle/keywords verified by ASO colleague against Diandian; overlap + character counts re-checked after any change
 - [ ] Three IAP products created (yearly $19.99/3-day trial, weekly $4.99, lifetime $34.99 non-consumable), matching paywall + description
-- [ ] 7-day exit-offer configuration verified (section 7) and copy matches
+- [ ] Retention copy reaffirms 3-day trial only, no 7-day promise
 - [ ] Privacy/terms/support pages deployed to public URLs; URLs + support email filled in
 - [ ] App Privacy label matches the real build (Data Not Collected only if truly nothing is collected)
 - [ ] Icon 1024×1024 uploaded (section 6)
