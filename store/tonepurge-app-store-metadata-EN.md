@@ -2,7 +2,7 @@
 
 Paste-ready store metadata for App Store Connect, structured like the final NoteScope handover pack. The ASO colleague fills App Store Connect from this file; Chinese explanations and the materials checklist live in `tonepurge-listing-pack-ZH.md`.
 
-> **Status (2026-12-16):** App created by owner: Apple ID 6847550234, Bundle ID com.yuchetech.tonepurge, name/subtitle/categories (Music primary, Utilities secondary) set. ASO colleague continues: age rating, three IAPs, metadata fill, web-page URLs. Yearly trial is 3 days only; retention offer reaffirms 3 days, never promise 7 days.
+> **Status (2026-12-16):** App created by owner: Apple ID 6847550234, Bundle ID com.yuchetech.tonepurge, name/subtitle/categories (Music primary, Utilities secondary) set. Three IAPs created 2026-12-16 (yearly2/weekly2 auto-renewing, lifetime non-consumable, Family Sharing off, Ready to Submit). Remaining: age rating, metadata fill, web-page URLs. Yearly trial is 3 days only; retention offer reaffirms 3 days, never promise 7 days.
 
 ## 0. Placeholders to fill first
 
@@ -176,4 +176,4 @@ Draft pages are in `web-pages/` (`privacy.html`, `terms.html`, `support.html`) â
 - [ ] No iPhone Duo claim, no fake social proof anywhere in the listing.
 
 ---
-Source: speaker-cleaner decision and pricing 2026-12-12, naming/ASO criteria and category correction 2026-12-14, store copy draft `sonicclear-store-copy-2026-12-12.md`, structure follows `notescope-app-store-metadata-EN.md`. Main keyword `speaker cleaner` Diandian US 6160/47 (2026-12-12); ASO colleague confirmed 2026-12-14 it is fine to target. Name reservation/App ID pending.
+Source: speaker-cleaner decision and pricing 2026-12-12, naming/ASO criteria and category correction 2026-12-14, store copy draft `sonicclear-store-copy-2026-12-12.md`, structure follows `notescope-app-store-metadata-EN.md`. Main keyword `speaker cleaner` Diandian US 6160/47 (2026-12-12); ASO colleague confirmed 2026-12-14 it is fine to target. App created, Apple ID 6847550234.
