@@ -35,3 +35,4 @@
 ## 2026-12-15 晚间状态
 - 用户本人已建 Bundle ID com.yuchetech.tonepurge 与 App（Apple ID 6847550234），名称已改 TonePurge: Speaker Cleaner Hz、副标题 Free Smart Cleaner for iPhone、类别 Music 主 Utilities 副。
 - 明天：ASO 同事继续填元数据、建三档内购回传产品 ID、部署隐私/条款/支持 URL；猫哥真机测音频 A 组。用户先休息。
+- 2026-12-16 内购三档已建好（准备提交，未提交审核）：yearly2 自动续订 $19.99/年 3天试用、weekly2 自动续订 $4.99/周无试用、lifetime 非消耗 $34.99；家人共享三档全关。原 yearly 建成非消耗型、原 weekly 家人共享误开，均已删除作废，代码 ID 已同步 yearly2/weekly2。
