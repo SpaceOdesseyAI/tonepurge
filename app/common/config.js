@@ -1,5 +1,5 @@
 // Product IDs final (2026-12-16). Terms/privacy URLs still placeholders until web pages deploy.
-export const BUNDLE_ID = 'com.yuchetech.tonepurge' // TODO: replace in manifest.json too
+export const BUNDLE_ID = 'com.yuchetech.tonepurge'
 export const PRODUCT_IDS = {
   weekly: 'tonepurge.pro.weekly2',
   yearly: 'tonepurge.pro.yearly2',
