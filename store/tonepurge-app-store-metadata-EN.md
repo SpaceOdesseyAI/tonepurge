@@ -106,17 +106,17 @@ Create only **after** the TonePurge name reservation succeeds. Product IDs use t
 
 | Field | Value |
 |---|---|
-| Subscription group display name | `TonePurge Pro` (19/30 chars; group display names are indexed, so it carries the main term instead of the brand) |
+| Subscription group display name | `TonePurge Pro` (13/30 chars; brand name, display names do not participate in indexing) |
 | Yearly product ID (suggested) | `tonepurge.pro.yearly` |
-| Yearly display name | `TonePurge Pro Yearly` (26/30 chars; IAP display names do NOT participate in search indexing; capped at 30 — the earlier 37-char draft would not fit) |
+| Yearly display name | `TonePurge Pro Yearly` (20/30 chars; IAP display names do NOT participate in search indexing; capped at 30 — the earlier 37-char draft would not fit) |
 | Yearly IAP description | `All speaker cleaner modes, yearly plan` (38/45 chars) |
 | Yearly price / trial | $19.99/year, 3-day free trial (Introductory Offer → Free Trial → 3 Days). Default selected on paywall, labelled Best Value (under $0.39/week; save 92% vs paying weekly: $259.48/year weekly vs $19.99) |
 | Weekly product ID (suggested) | `tonepurge.pro.weekly` |
-| Weekly display name | `TonePurge Pro Weekly` (27/30 chars) |
+| Weekly display name | `TonePurge Pro Weekly` (20/30 chars) |
 | Weekly IAP description | `All water eject modes, weekly plan` (34/45 chars) |
 | Weekly price / trial | $4.99/week, no trial (anchor price) |
 | Lifetime product ID (suggested) | `tonepurge.pro.lifetime` |
-| Lifetime display name | `TonePurge Pro Lifetime` (24/30 chars) |
+| Lifetime display name | `TonePurge Pro Lifetime` (22/30 chars) |
 | Lifetime IAP description | `All modes forever, one-time payment` (35/45 chars) |
 | Lifetime price / type | $34.99 one-time purchase, **non-consumable, NOT in the subscription group**, no subscription. Visible on the paywall first screen |
 | Exit / retention offer | Closing the paywall once shows a retention offer reaffirming the 3-day yearly trial. Do not promise a 7-day trial. |
