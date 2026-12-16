@@ -2,8 +2,9 @@ const K = { free: 'tp_free_used', pro: 'tp_pro', proExpiry: 'tp_pro_expiry', pro
 const PERIOD_DAYS = { weekly: 7, yearly: 365 }
 export const isPro = () => {
   if (!uni.getStorageSync(K.pro)) return false
+  if (uni.getStorageSync(K.proPlan) === 'lifetime') return true // only lifetime has no expiry
   const exp = Number(uni.getStorageSync(K.proExpiry) || 0)
-  return !exp || exp > Date.now() // no expiry stored = lifetime / legacy grant
+  return exp > Date.now() // subscription with missing/invalid expiry = not entitled
 }
 // plan: 'weekly' | 'yearly' | 'lifetime'; fromTs: transaction time (ms) when known (restore).
 export const setPro = (v, plan, fromTs, grantDays) => {
