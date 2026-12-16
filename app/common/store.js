@@ -6,15 +6,16 @@ export const isPro = () => {
   return !exp || exp > Date.now() // no expiry stored = lifetime / legacy grant
 }
 // plan: 'weekly' | 'yearly' | 'lifetime'; fromTs: transaction time (ms) when known (restore).
-export const setPro = (v, plan, fromTs) => {
+export const setPro = (v, plan, fromTs, grantDays) => {
   if (!v) { uni.setStorageSync(K.pro, ''); uni.setStorageSync(K.proExpiry, ''); uni.setStorageSync(K.proPlan, ''); return }
   uni.setStorageSync(K.pro, 1)
   if (plan) uni.setStorageSync(K.proPlan, plan)
   if (plan === 'lifetime') uni.setStorageSync(K.proExpiry, '')
-  else if (PERIOD_DAYS[plan]) uni.setStorageSync(K.proExpiry, (fromTs || Date.now()) + PERIOD_DAYS[plan] * 86400000)
+  else if (PERIOD_DAYS[plan]) { const cur = Number(uni.getStorageSync(K.proExpiry) || 0); const next = (fromTs || Date.now()) + (grantDays || PERIOD_DAYS[plan]) * 86400000; uni.setStorageSync(K.proExpiry, Math.max(cur, next)) }
 }
 export const freeUsed = () => !!uni.getStorageSync(K.free)
 export const markFreeUsed = () => uni.setStorageSync(K.free, 1)
+export const resetFree = () => uni.setStorageSync(K.free, '')
 export const getHistory = () => uni.getStorageSync(K.history) || []
 export const addHistory = (mode, seconds) => {
   const h = getHistory(); h.unshift({ mode, seconds, at: Date.now() })

@@ -26,7 +26,7 @@
 <script>
 import { MODES } from '../../common/config.js'
 import { playTone, stopTone } from '../../common/audio.js'
-import { isPro, freeUsed, markFreeUsed, addHistory, getSettings } from '../../common/store.js'
+import { isPro, freeUsed, markFreeUsed, resetFree, addHistory, getSettings } from '../../common/store.js'
 export default {
   data() { return { modes: MODES, current: MODES[0], running: false, remain: 0, timer: null, pro: false, freeDone: false } },
   computed: {
@@ -55,7 +55,7 @@ export default {
       // restarting must not grant unlimited free cleans.
       const isFreeSession = !this.pro && m.id === 'water' && !this.freeDone
       if (isFreeSession) { markFreeUsed(); this.freeDone = true }
-      playTone(m.file, { ramp: s.ramp, onError: () => { this.stop(false); uni.showToast({ title: 'Audio failed to start', icon: 'none' }) } })
+      playTone(m.file, { ramp: s.ramp, onError: () => { if (isFreeSession) { resetFree(); this.freeDone = false } this.stop(false); uni.showToast({ title: 'Audio failed to start', icon: 'none' }) } })
       if (s.haptics) uni.vibrateLong()
       this.running = true; this.remain = m.seconds
       this.timer = setInterval(() => {

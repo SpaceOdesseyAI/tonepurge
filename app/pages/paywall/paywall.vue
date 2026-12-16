@@ -14,7 +14,7 @@
       </view>
     </view>
 
-    <view class="timeline">
+    <view class="timeline" v-if="plan === 'yearly'">
       <view class="tl"><text class="tl-dot">●</text><text class="tl-t">Today</text><text class="muted">Full access, $0</text></view>
       <view class="tl"><text class="tl-dot">●</text><text class="tl-t">Day 2</text><text class="muted">Trial still active, full access</text></view>
       <view class="tl"><text class="tl-dot">●</text><text class="tl-t">Day 3</text><text class="muted">Billing starts, cancel anytime before</text></view>
@@ -116,13 +116,15 @@ export default {
       } finally { this.busy = false }
     },
     async restore() {
+      if (this.busy) return
+      this.busy = true
       uni.showLoading({ title: 'Restoring…' })
       try {
         const owned = await restore()
         uni.hideLoading()
         if (owned) { uni.showToast({ title: 'Pro restored', icon: 'success' }); setTimeout(() => this.exit(), 600) }
         else uni.showToast({ title: 'No purchase found', icon: 'none' })
-      } catch (e) { uni.hideLoading(); uni.showToast({ title: 'Restore failed', icon: 'none' }) }
+      } catch (e) { uni.hideLoading(); uni.showToast({ title: 'Restore failed', icon: 'none' }) } finally { this.busy = false }
     },
     open(url) { if (typeof plus !== 'undefined') plus.runtime.openURL(url); else uni.setClipboardData({ data: url }) },
     close() {

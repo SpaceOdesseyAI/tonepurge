@@ -20,6 +20,7 @@ export async function loadPrices() {
   const ch = await getChannel()
   if (!ch || !ch.requestProduct) return prices
   return new Promise((resolve) => {
+    setTimeout(() => resolve(prices), 5000)
     ch.requestProduct(Object.values(PRODUCT_IDS), (res) => {
       ;(res || []).forEach(p => {
         const key = Object.keys(PRODUCT_IDS).find(k => PRODUCT_IDS[k] === p.productid)
@@ -38,7 +39,8 @@ export async function purchase(plan) {
       orderInfo: { productid: PRODUCT_IDS[plan] },
       success: (res) => {
         if (res && res.productid && res.productid !== PRODUCT_IDS[plan]) return reject(new Error('Product mismatch'))
-        setPro(true, plan)
+        // Yearly starts with 3-day trial: grant trial window only, restore extends after conversion.
+        setPro(true, plan, null, plan === 'yearly' ? 3 : undefined)
         // Manual finish so the transaction does not redeliver forever.
         if (ch.finishTransaction) ch.finishTransaction(res, () => {}, () => {})
         resolve(res)
@@ -60,11 +62,11 @@ export async function restore() {
         const plan = Object.keys(PRODUCT_IDS).find(k => PRODUCT_IDS[k] === t.productid)
         if (!plan) return
         const ts = t.transactionDate ? new Date(t.transactionDate).getTime() : Date.now()
-        const exp = plan === 'lifetime' ? Infinity : ts + (plan === 'yearly' ? 365 : 7) * 86400000
+        const exp = plan === 'lifetime' ? Infinity : ts + (plan === 'yearly' ? (Date.now() - ts <= 3 * 86400000 ? 3 : 365) : 7) * 86400000
         if (!best || exp > best.exp) best = { plan, ts, exp }
       })
       const owned = !!best && best.exp > Date.now()
-      if (owned) setPro(true, best.plan, best.ts)
+      if (owned) setPro(true, best.plan, best.ts, best.plan === 'yearly' && Date.now() - best.ts <= 3 * 86400000 ? 3 : undefined)
       ;(res || []).forEach(t => { if (ch.finishTransaction) ch.finishTransaction(t, () => {}, () => {}) })
       resolve(owned)
     }, (err) => reject(err))
