@@ -340,6 +340,13 @@ def main():
         img.save(os.path.join(HERE, "screenshots-6.9", f"{i:02d}.png"))
         img.resize((1290, 2796), Image.LANCZOS).save(
             os.path.join(HERE, "screenshots-6.7", f"{i:02d}.png"))
+        # App Store Connect required iPhone Dynamic Island (medium) slot.
+        os.makedirs(os.path.join(HERE, "screenshots-1179x2556"), exist_ok=True)
+        crop_h = round(img.width * 2556 / 1179)
+        y = (img.height - crop_h) // 2
+        img.crop((0, y, img.width, y + crop_h)).resize(
+            (1179, 2556), Image.LANCZOS).save(
+            os.path.join(HERE, "screenshots-1179x2556", f"{i:02d}.png"))
         print("shot", i, "done")
 
 if __name__ == "__main__":
