@@ -67,3 +67,8 @@
 - 根因：HBuilderX 图形界面保存/迁移 manifest 时按勾选状态重写了 `lishuo-xiangmu2/manifest.json`（13:38:22，打包前），删掉了 `uniStatistics.enable=false`、`infoPlist.ITSAppUsesNonExemptEncryption=false`、`capabilities.inAppPurchase=true`，并把图标路径改成 `unpackage/res/icons/...`。
 - 处理：`tools/sync-manifest.sh` 从权威 `app/manifest.json` 恢复调试工程 manifest 并断言关键字段；已恢复。恢复后不要在 HBuilderX 里打开/保存 manifest 页面，直接 发行 → 云打包；每次打包前可先跑一次该脚本，打完后先跑 `./tools/verify-ipa.sh`，27/27 通过再 altool 上传。
 - 注意：同一 versionCode 112 未成功上传过，可直接重打 112（无需再 bump）。
+
+## 2026-12-17 版本号自动递增
+- `tools/sync-manifest.sh` 改为默认自动把 `app/manifest.json` 的 `versionCode` +1 后再同步到 `lishuo-xiangmu2/manifest.json`（`--no-bump` 仅同步不加号），从机制上保证每次重新打包都是新的 CFBundleVersion，避免苹果 409。
+- 当前 `versionCode` 已升到 113（112 未上传且校验失败，作废）；下次打包前运行 `./tools/sync-manifest.sh` 若又加一次为 114，同样有效，只要比上一包大即可。
+- 指南 md 与线上 `ios-signing-guide.html` 已同步更新。
