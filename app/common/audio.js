@@ -5,13 +5,22 @@ let rampTimer = null
 export function playTone(file, { ramp = true, targetVolume = 1, onError = null } = {}) {
   stopTone()
   ctx = uni.createInnerAudioContext()
-  ctx.src = file
+  // Register the error handler before setting src: on iOS, assigning src can
+  // start loading immediately and an early MediaError must not be missed.
+  ctx.onError((err) => {
+    console.error('[TonePurge Audio] error', file, err)
+    if (onError) onError(err)
+  })
+  ctx.onPlay(() => console.log('[TonePurge Audio] playing', file))
   ctx.loop = true
-  ctx.obeyMuteSwitch = false
-  // iOS playback session category (verify on real device)
-  if (ctx.sessionCategory !== undefined) ctx.sessionCategory = 'playback'
+  // Do NOT assign obeyMuteSwitch here. In uni-app's App runtime that property
+  // is read-only (getter only); assigning it in a strict-mode module throws
+  // before play() is reached, which made the Clean button appear dead on
+  // device. The App runtime defaults the audio session to 'playback', which
+  // is what makes the tone audible with the mute switch on.
+  try { ctx.sessionCategory = 'playback' } catch (e) {}
   ctx.volume = ramp ? 0.15 : targetVolume
-  if (onError) ctx.onError(onError)
+  ctx.src = file
   ctx.play()
   ctx.volume = ramp ? 0.15 : targetVolume // some runtimes reset volume on play()
   if (ramp) {

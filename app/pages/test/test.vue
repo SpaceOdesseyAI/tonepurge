@@ -23,7 +23,13 @@ export default {
     play(side) {
       if (!this.pro) return uni.navigateTo({ url: '/pages/paywall/paywall?from=Stereo%20Test' })
       this.playing = side
-      playTone('/static/audio/' + side + '.wav', { ramp: false, targetVolume: 0.8 })
+      try {
+        playTone('/static/audio/' + side + '.wav', { ramp: false, targetVolume: 0.8, onError: () => { this.playing = ''; uni.showToast({ title: 'Audio failed to start', icon: 'none' }) } })
+      } catch (e) {
+        console.error('[TonePurge Audio] start threw', e)
+        this.playing = ''
+        uni.showToast({ title: 'Audio failed to start', icon: 'none' })
+      }
     },
     stop() { stopTone(); this.playing = '' }
   }

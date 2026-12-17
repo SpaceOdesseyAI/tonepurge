@@ -48,3 +48,8 @@
 - 猫哥反馈“包有问题，运行不起来”，但尚未回传具体报错/阶段。Muse 复查 `app/`：JS/Vue/JSON 静态检查通过，并用 uni-app Vue3 编译器完成 app-ios 构建，业务代码本身可编译。
 - 已修复打包配置问题：manifest 所有 iOS 图标槽位原先都指向同一张 180px 图，现已生成并配置 1024/180/120/87/80/60/58/40 正确尺寸；`versionCode` 由字符串改为数字 100；补 iOS `inAppPurchase` capability；补标准 `index.html`。
 - 当前最明确的打包阻断仍是 DCloud appid 占位：`__UNI__TONEPURGE_PLACEHOLDER` 未在 DCloud 登记，猫哥必须在 HBuilderX manifest 基础配置中登录 DCloud 后“重新获取”真实 appid，再云打包/制作自定义基座。若换 appid 后仍失败，必须回传失败阶段、HBuilderX 版本、运行方式、完整报错/日志及证书描述文件与 Bundle ID 匹配情况，不能只报“运行不起来”。
+
+## 2026-12-17 TestFlight 首测与音频修复
+- 猫哥已发出 TestFlight 邀请，用户已安装；用户报告订阅测试正常，但首页点击 Clean 没反应、没声音。
+- 根因定位：`app/common/audio.js` 给 uni-app App 运行时只读的 `obeyMuteSwitch` 赋值，严格模式下在 `play()` 前抛错，按钮状态也来不及切换。已删除该赋值（App 运行时默认 `playback` 音频会话，静音开关下仍应出声）；错误监听改为设置 `src` 前注册，并加 `[TonePurge Audio]` 日志；Clean/Test 启动异常时回滚免费次数/状态并弹提示。
+- 待猫哥拉最新代码重新打包出 TestFlight 后复测：Clean 按钮变 Stop 并倒计时、底部扬声器出声、静音开关下可听、停止立即静音；若仍无声，回传 `[TonePurge Audio]` 日志（含 MediaError errCode）。

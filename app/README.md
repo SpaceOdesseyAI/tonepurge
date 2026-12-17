@@ -27,7 +27,7 @@ HBuilderX 打开本目录（`app/`）即可打包。Vue 3 uni-app，本地音频
 ## 结构
 - `pages/clean` 大圆形清洁按钮 + 模式卡（情境锁定）/ `pages/test` 左右声道 / `pages/history` / `pages/settings`
 - `pages/onboarding` 个性化问题引导 → `pages/paywall` 强付费墙（合规条款齐全，见 PRD 第 4 节）
-- `common/audio.js` 音调播放（obeyMuteSwitch=false、音量渐强）/ `common/iap.js` appleiap / `common/store.js` 本地存储 / `common/config.js` 占位与模式表
+- `common/audio.js` 音调播放（playback 音频会话、音量渐强；勿给只读 obeyMuteSwitch 赋值）/ `common/iap.js` appleiap / `common/store.js` 本地存储 / `common/config.js` 占位与模式表
 - `static/audio/*.wav` 预生成音调（165 Hz / 除尘 / 深度 / 扫频 / 左右声道）
 
 ## 打包运行不起来时先回传
