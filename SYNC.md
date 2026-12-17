@@ -61,3 +61,9 @@
 - 修复：`app/common/audio.js`（及同步调试工程 `lishuo-xiangmu2/common/audio.js`）App 端改用 `plus.audio` 直接创建播放器（本地路径经 `plus.io.convertLocalFileSystemURL('_www')` 解析）；音量渐变改用原生 `player.setStyles({ volume })`（赋 `player.volume` 只写 JS 属性，不影响原生音量）；`setSessionCategory('playback')` 在 `play()` 前调用；`stop()` 后 `close()`；循环由 `loop: true` 提供，不在 `ended` 时停止；Web/H5 分支保留 `uni.createInnerAudioContext` 兜底。
 - 真机验证（诊断基座自动同步）：`play` 事件触发、无 error；播放位置 2.5s=2.35s、6.5s=0.15s（已循环）、8.5s=2.15s 且 `paused=false`；音量渐变 `getStyles().volume` 0.15→0.83；连续 3 次启停无报错。
 - 待办：重新打 versionCode 112 的 TestFlight 包并上传后真机复测（旧 build 111 不含此修复）。
+
+## 2026-12-17 云打包 112 校验失败（uni统计被 HBuilderX 写回）
+- 校验失败 2 项：`DCLOUD_UNISTATISTICS` 存在、`uni统计代码残留=1`。解开 112 IPA 对比 111 发现，112 的 `www/manifest.json` 丢了 `"uniStatistics":{"enable":false}`，Info.plist 因此被云打包写入 `DCLOUD_UNISTATISTICS=true` 并把 uni 统计运行时编入。
+- 根因：HBuilderX 图形界面保存/迁移 manifest 时按勾选状态重写了 `lishuo-xiangmu2/manifest.json`（13:38:22，打包前），删掉了 `uniStatistics.enable=false`、`infoPlist.ITSAppUsesNonExemptEncryption=false`、`capabilities.inAppPurchase=true`，并把图标路径改成 `unpackage/res/icons/...`。
+- 处理：`tools/sync-manifest.sh` 从权威 `app/manifest.json` 恢复调试工程 manifest 并断言关键字段；已恢复。恢复后不要在 HBuilderX 里打开/保存 manifest 页面，直接 发行 → 云打包；每次打包前可先跑一次该脚本，打完后先跑 `./tools/verify-ipa.sh`，27/27 通过再 altool 上传。
+- 注意：同一 versionCode 112 未成功上传过，可直接重打 112（无需再 bump）。
