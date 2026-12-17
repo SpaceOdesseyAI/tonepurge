@@ -72,3 +72,8 @@
 - `tools/sync-manifest.sh` 改为默认自动把 `app/manifest.json` 的 `versionCode` +1 后再同步到 `lishuo-xiangmu2/manifest.json`（`--no-bump` 仅同步不加号），从机制上保证每次重新打包都是新的 CFBundleVersion，避免苹果 409。
 - 当前 `versionCode` 已升到 113（112 未上传且校验失败，作废）；下次打包前运行 `./tools/sync-manifest.sh` 若又加一次为 114，同样有效，只要比上一包大即可。
 - 指南 md 与线上 `ios-signing-guide.html` 已同步更新。
+
+## 2026-12-17 IPA 版本号仍是旧值（快速安心打包）
+- 现象：manifest 113、IPA 内 `www/manifest.json` 也是 `{code:113}`，但 `Info.plist CFBundleVersion=112`，校验 `[02/27]` 失败。
+- 根因：HBuilderX 云打包勾选了「快速安心打包」（日志 `lpkg`/`ios fastmode: true`）。它把 `Set :CFBundleVersion 113` 写到 `Payload/HBuilder.app/Info.plist`，而最终 App 目录是 `Payload/UNIA69F6DE.app`，补丁没落在目标 Info.plist 上，沿用旧基座版本（111/112）。13:46、14:00 两次复现；13:38 的正确 112 来自传统云打包（`rpkg`）。
+- 处理：云打包对话框取消勾选「快速安心打包」，走传统云打包；manifest 当前 113 无需再改（若再跑 sync-manifest.sh 会变 114，同样有效）。已写入指南 8.1 与线上文档。
