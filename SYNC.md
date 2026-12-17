@@ -53,3 +53,11 @@
 - 猫哥已发出 TestFlight 邀请，用户已安装；用户报告订阅测试正常，但首页点击 Clean 没反应、没声音。
 - 根因定位：`app/common/audio.js` 给 uni-app App 运行时只读的 `obeyMuteSwitch` 赋值，严格模式下在 `play()` 前抛错，按钮状态也来不及切换。已删除该赋值（App 运行时默认 `playback` 音频会话，静音开关下仍应出声）；错误监听改为设置 `src` 前注册，并加 `[TonePurge Audio]` 日志；Clean/Test 启动异常时回滚免费次数/状态并弹提示。
 - 待猫哥拉最新代码重新打包出 TestFlight 后复测：Clean 按钮变 Stop 并倒计时、底部扬声器出声、静音开关下可听、停止立即静音；若仍无声，回传 `[TonePurge Audio]` 日志（含 MediaError errCode）。
+
+## 2026-12-17 真机音频 MediaError -5 根因与修复
+- 用户真机复测：Clean 点击后报 `MediaError -5`（`/static/audio/deep.wav`、`sweep.wav`），并再次出现 `TypeError: Attempted to assign to readonly property`。
+- 真机排查结论：`TypeError` 来自旧调试包/旧 bundle 残留（当前源码已无只读属性赋值；Clean 的 `selectMode/toggleMain/start/stop` 与 `playTone` 全链路已加 try/catch，在设备上逐项执行无异常）。
+- `MediaError -5` 根因：HBuilderX App 运行时的 `uni.createInnerAudioContext()` 先 `plus.audio.createPlayer('')`，之后再赋 `audio.src`；在该 iOS 设备/基座上，空 src 创建后再赋值固定触发 `IO错误 -5`（本地 WAV、AAC m4a、HTTPS 均复现）。`plus.audio.createPlayer({ src, loop: true, volume, autoplay: false })` 在创建时传入真实 `file://.../_www/static/audio/...` 路径可正常 `play`。
+- 修复：`app/common/audio.js`（及同步调试工程 `lishuo-xiangmu2/common/audio.js`）App 端改用 `plus.audio` 直接创建播放器（本地路径经 `plus.io.convertLocalFileSystemURL('_www')` 解析）；音量渐变改用原生 `player.setStyles({ volume })`（赋 `player.volume` 只写 JS 属性，不影响原生音量）；`setSessionCategory('playback')` 在 `play()` 前调用；`stop()` 后 `close()`；循环由 `loop: true` 提供，不在 `ended` 时停止；Web/H5 分支保留 `uni.createInnerAudioContext` 兜底。
+- 真机验证（诊断基座自动同步）：`play` 事件触发、无 error；播放位置 2.5s=2.35s、6.5s=0.15s（已循环）、8.5s=2.15s 且 `paused=false`；音量渐变 `getStyles().volume` 0.15→0.83；连续 3 次启停无报错。
+- 待办：重新打 versionCode 112 的 TestFlight 包并上传后真机复测（旧 build 111 不含此修复）。
